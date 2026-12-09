@@ -28,9 +28,11 @@ import argparse
 import gzip
 import json
 import math
+import shutil
 import socket
 import statistics
 import struct
+import subprocess
 import sys
 import time
 from collections import defaultdict
@@ -45,8 +47,28 @@ if str(ROOT_DIR) not in sys.path:
 if str(ML_DIR) not in sys.path:
     sys.path.insert(0, str(ML_DIR))
 
-from benchmark_pi import read_cpu_temperature  # noqa: E402
 from feature_config import FEATURE_NAMES  # noqa: E402
+
+
+def read_cpu_temperature() -> Dict[str, object]:
+    """Read CPU temperature via vcgencmd (Raspberry Pi) or Linux thermal zone (zero external deps)."""
+    vcgen = shutil.which("vcgencmd")
+    if vcgen:
+        try:
+            out = subprocess.check_output([vcgen, "measure_temp"], text=True, timeout=2).strip()
+            val = float(out.split("=")[1].split("'")[0])
+            return {"celsius": round(val, 2), "source": "vcgencmd"}
+        except Exception:
+            pass
+
+    for tz in sorted(Path("/sys/class/thermal").glob("thermal_zone*/temp")):
+        try:
+            raw = int(tz.read_text().strip())
+            return {"celsius": round(raw / 1000.0, 2), "source": str(tz)}
+        except Exception:
+            continue
+
+    return {"celsius": None, "source": "unavailable (non-Pi host without thermal sysfs)"}
 
 
 @dataclass
