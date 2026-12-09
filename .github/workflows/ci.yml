@@ -1,0 +1,55 @@
+name: CI Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Type-check & build React dashboard
+        run: |
+          cd frontend
+          npm ci
+          npm run build
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify serverless API & 2-stage cascade bundle
+        run: |
+          pip install -r requirements.txt httpx
+          python - <<'EOF'
+          from fastapi.testclient import TestClient
+          from api.index import app
+
+          with TestClient(app) as client:
+              h = client.get("/api/health")
+              assert h.status_code == 200, h.text
+              data = h.json()
+              assert data["model_loaded"] is True
+              assert data["feature_count"] == 18
+
+              r = client.post("/api/replay/next", json={"scenario": "novel_DoS", "target_fpr": 0.01})
+              assert r.status_code == 200, r.text
+              win = r.json()
+              assert win["inference"]["alert"] == "Unknown anomaly"
+
+              p = client.post("/api/predict", json={"features": win["features"], "model_mode": win["model_mode"], "target_fpr": 0.01})
+              assert p.status_code == 200, p.text
+              print("CI verified:", data, win["inference"]["alert"])
+          EOF
