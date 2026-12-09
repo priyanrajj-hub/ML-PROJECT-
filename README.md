@@ -2,7 +2,32 @@
 
 A complete, working **Zeroth Review** demonstration of a privacy-preserving, local-first **Network Intrusion Detection System (IDS)** designed for a **Raspberry Pi 4 gateway**.
 
-It detects both **known attacks** (`DoS`, `DDoS`, `BruteForce`) and **novel / zero-day attacks** (`Unknown anomaly`) using a two-stage machine learning cascade, backed by real **CSE-CIC-IDS2018** data, rigorous chronological & Leave-One-Attack-Out (LOAO) evaluation, an edge inference benchmark script, a FastAPI backend, and a live SOC dashboard.
+It detects both **known attacks** (`DoS`, `DDoS`, `BruteForce`) and **novel / zero-day attacks** (`Unknown anomaly`) using a two-stage machine learning cascade, backed by real **CSE-CIC-IDS2018** data, rigorous chronological & Leave-One-Attack-Out (LOAO) evaluation, an edge inference benchmark script, a FastAPI backend, an embedded **Gemini AI Security Analyst & Live Alert Triage**, an AI-narrated cinema explainer video, and a dark-graphite Grafana-style live SOC dashboard.
+
+---
+
+## Live Links & Demo Video
+
+| Resource | Link |
+|---|---|
+| **Live Vercel Web App** | https://rpi4-edge-ids.vercel.app |
+| **Explainer Video (MP4 in Repo)** | [explainer.mp4](https://github.com/priyanrajj-hub/ML-PROJECT-/blob/main/frontend/public/explainer.mp4) ([Direct Raw Stream](https://raw.githubusercontent.com/priyanrajj-hub/ML-PROJECT-/main/frontend/public/explainer.mp4)) |
+| **Video Subtitles (WebVTT)** | [captions.vtt](https://github.com/priyanrajj-hub/ML-PROJECT-/blob/main/frontend/public/captions.vtt) |
+| **Interactive Video Tab in App** | Open `AI Video` (or scroll below `Live Gateway`) on https://rpi4-edge-ids.vercel.app for chapter-indexed playback with captions |
+
+---
+
+## Tools & Tech Stack Used
+
+| Layer | Tools & Technologies |
+|---|---|
+| **Edge ML & Data Pipeline** | Python 3.12, `scikit-learn` (`RandomForestClassifier`, `IsolationForest`, `RobustScaler`), `pandas`, `numpy`, `joblib`, `psutil` |
+| **Dataset** | CSE-CIC-IDS2018 (`Benign`, `DoS`, `DDoS`, `BruteForce` — 180,000 cleaned flows, 18 behavioural features, zero payload/IP/port leakage) |
+| **AI Security Analyst & Triage** | Google Gemini API (`gemini-3.5-flash-lite` with automatic fallback/retry via `api/gemini_client.py`) |
+| **Serverless & Local API** | FastAPI, Pydantic, Uvicorn (local), Pure-Python exact tree-traversal engine (`api/index.py`, `api/bundle/cascade_trees.json.gz`) for lightweight Vercel Serverless execution |
+| **Frontend Dashboard** | React 19, TypeScript, Vite 6, Tailwind CSS v4, Recharts, Lucide Icons |
+| **Cinema Explainer Video** | Microsoft `edge-tts` (`en-US-AndrewMultilingualNeural`), Pillow (vector dark-graphite slides), `ffmpeg` (`xfade` transitions + burned-in ASS & WebVTT captions) |
+| **Deployment & CI** | Vercel (`rpi4-edge-ids.vercel.app`), GitHub Actions (`.github/workflows/ci.yml` with SHA-256 clone verification) |
 
 ---
 
@@ -59,19 +84,26 @@ It detects both **known attacks** (`DoS`, `DDoS`, `BruteForce`) and **novel / ze
 
 ```text
 ML-PROJECT-/
-├── ml/
-│   ├── data/                      # CSE-CIC-IDS2018 CSVs
-│   ├── outputs/                   # Trained models (.joblib) + JSON evaluation reports
-│   ├── feature_config.py          # 18 behavioural feature definitions & column aliases
-│   ├── loader.py                  # Auto-detecting CSV loader, cleaner, label mapper
-│   ├── cascade.py                 # Chronological split, CascadeIDS, ThresholdRuleBaseline
-│   ├── experiments.py             # Time-split eval, LOAO eval, model & replay export
-│   ├── benchmark_pi.py            # Per-window latency (p50/p95/p99), CPU, RAM, temp
-│   └── fetch_cse_cic_ids2018.py   # Stratified downloader for CSE-CIC-IDS2018 CSVs
+├── api/
+│   ├── index.py                   # Lightweight Vercel Serverless FastAPI backend + tree engine
+│   ├── gemini_client.py           # Zero-SDK Gemini client for Q&A & Live Alert Triage
+│   └── bundle/                    # Exported cascade trees (.json.gz) & evaluation JSONs
 ├── backend/
-│   └── main.py                    # FastAPI inference, LOAO zero-day replay & static SPA server
-└── frontend/
-    └── src/                       # React + TypeScript + Tailwind + Recharts SOC Dashboard
+│   └── main.py                    # Local FastAPI inference, replay & AI server
+├── frontend/
+│   ├── public/                    # Explainer MP4, poster PNG, and captions.vtt
+│   └── src/                       # React + TypeScript + Tailwind + Recharts SOC Dashboard
+└── ml/
+    ├── data/                      # CSE-CIC-IDS2018 CSVs
+    ├── outputs/                   # Trained models (.joblib) + JSON evaluation reports
+    ├── feature_config.py          # 18 behavioural feature definitions & column aliases
+    ├── loader.py                  # Auto-detecting CSV loader, cleaner, label mapper
+    ├── cascade.py                 # Chronological split, CascadeIDS, ThresholdRuleBaseline
+    ├── experiments.py             # Time-split eval, LOAO eval, model & replay export
+    ├── export_vercel_trees.py     # Pure-Python tree bundle exporter for serverless inference
+    ├── build_cinema_video.py      # Cinema explainer video generator (edge-tts + Pillow + ffmpeg)
+    ├── benchmark_pi.py            # Per-window latency (p50/p95/p99), CPU, RAM, temp
+    └── fetch_cse_cic_ids2018.py   # Stratified downloader for CSE-CIC-IDS2018 CSVs
 ```
 
 ---
@@ -86,6 +118,9 @@ ml/.venv/bin/python ml/benchmark_pi.py --duration 15
 
 ### 2. Build Frontend & Launch Full-Stack Demo (Single Server)
 ```bash
+# Optional: enable local Gemini AI Security Analyst & Alert Triage
+export GEMINI_API_KEY="your-gemini-api-key"
+
 cd frontend && npm install && npm run build && cd ..
 ml/.venv/bin/uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
