@@ -23,6 +23,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from api.gemini_client import analyze_alert, ask_analyst, build_system_context
+from api.native_accel import NativeCascadeHandle, build_native_handles_from_json
 
 BUNDLE_DIR = Path(__file__).resolve().parent / "bundle"
 
@@ -57,6 +58,8 @@ class PureCascadeEngine:
         self.loaded = False
         self.feature_names: List[str] = []
         self.models: Dict[str, dict] = {}
+        self.native_handles: Dict[str, NativeCascadeHandle] = {}
+        self.engine_name: str = "Pure-Python Fallback"
         self.time_split: dict = {}
         self.loao: dict = {}
         self.benchmark: dict = {}
@@ -79,6 +82,9 @@ class PureCascadeEngine:
             payload = json.load(gz)
         self.feature_names = payload["feature_names"]
         self.models = payload["models"]
+        self.native_handles, self.engine_name = build_native_handles_from_json(
+            self.models, len(self.feature_names)
+        )
         self.time_split = self._read_json("time_split_results.json")
         self.loao = self._read_json("loao_results.json")
         self.benchmark = self._read_json("edge_benchmark.json")
@@ -113,7 +119,10 @@ class PureCascadeEngine:
                 threshold = float(mdl["fpr_threshold_curve"][key])
         return mdl, threshold
 
-    def infer(self, mdl: dict, x_vec: List[float], threshold: float) -> dict:
+    def infer(self, mdl: dict, x_vec: List[float], threshold: float, model_mode: str = "full", force_python: bool = False) -> dict:
+        if not force_python and model_mode in self.native_handles:
+            return self.native_handles[model_mode].infer(x_vec, threshold)
+
         t0 = time.perf_counter_ns()
 
         # Stage 1: Random Forest traversal
@@ -178,7 +187,8 @@ class PureCascadeEngine:
             "if_anomaly_score": round(if_score, 6),
             "if_threshold": round(threshold, 6),
             "threshold_margin": round(if_score - threshold, 6),
-            "latency_ms": round(latency_ms, 3),
+            "latency_ms": round(latency_ms, 4),
+            "inference_engine": "Pure-Python",
         }
 
 
@@ -210,6 +220,7 @@ def health() -> dict:
         "feature_count": len(engine.feature_names),
         "if_threshold": round(float(full_mdl["if_threshold"]), 6),
         "target_fpr": full_mdl["target_fpr"],
+        "inference_engine": engine.engine_name,
     }
 
 
@@ -248,7 +259,7 @@ def samples() -> dict:
         gt = s["ground_truth"]
         if gt == "DoS" and loao_dos is not None:
             x_vec = [float(s["features"][f]) for f in engine.feature_names]
-            res = engine.infer(loao_dos, x_vec, float(loao_dos["if_threshold"]))
+            res = engine.infer(loao_dos, x_vec, float(loao_dos["if_threshold"]), model_mode="loao_DoS")
             if res["if_anomaly_score"] > best_dos_score:
                 best_dos_score = res["if_anomaly_score"]
                 grouped[gt] = s
@@ -271,7 +282,7 @@ def predict(req: PredictRequest) -> dict:
 
     x_vec = [float(req.features[f]) for f in engine.feature_names]
     mdl, threshold = engine._resolve_model(req.model_mode, req.target_fpr)
-    res = engine.infer(mdl, x_vec, threshold)
+    res = engine.infer(mdl, x_vec, threshold, model_mode=req.model_mode)
     res["model_mode"] = req.model_mode
     res["target_fpr"] = req.target_fpr if req.target_fpr is not None else mdl["target_fpr"]
     return res
@@ -299,7 +310,7 @@ def replay_next(req: ReplayRequest) -> dict:
             scored = []
             for s in pool:
                 x_vec = [float(s["features"][f]) for f in engine.feature_names]
-                sc = engine.infer(loao_mdl, x_vec, thr)["if_anomaly_score"]
+                sc = engine.infer(loao_mdl, x_vec, thr, model_mode=f"loao_{target_cls}")["if_anomaly_score"]
                 scored.append((sc, s))
             scored.sort(key=lambda p: p[0], reverse=True)
             anomalous = [s for sc, s in scored if sc > thr]
@@ -314,7 +325,7 @@ def replay_next(req: ReplayRequest) -> dict:
     model_mode = f"loao_{sample['ground_truth']}" if (is_novel and f"loao_{sample['ground_truth']}" in engine.models) else "full"
     x_vec = [float(sample["features"][f]) for f in engine.feature_names]
     mdl, threshold = engine._resolve_model(model_mode, req.target_fpr)
-    pred = engine.infer(mdl, x_vec, threshold)
+    pred = engine.infer(mdl, x_vec, threshold, model_mode=model_mode)
 
     gt = sample["ground_truth"]
     src_ip_map = {
@@ -344,44 +355,80 @@ def benchmark_run(req: BenchmarkRunRequest) -> dict:
     thr = float(full_mdl["if_threshold"])
     X_pool = [[float(s["features"][f]) for f in engine.feature_names] for s in engine.replay_samples]
 
-    latencies = []
+    # Measure tiny Pure-Python baseline (40 windows) for live comparison
+    py_sample_n = min(40, req.iterations)
+    t_py = time.perf_counter()
+    for i in range(py_sample_n):
+        engine.infer(full_mdl, X_pool[i % len(X_pool)], thr, force_python=True)
+    py_mean_ms = ((time.perf_counter() - t_py) * 1000.0) / max(1, py_sample_n)
+
     timeline = []
     stride = max(1, req.iterations // 20)
-    t_start = time.perf_counter()
-    for i in range(req.iterations):
-        res = engine.infer(full_mdl, X_pool[i % len(X_pool)], thr)
-        lat_ms = res["latency_ms"]
-        latencies.append(lat_ms)
-        if i % stride == 0 or i == req.iterations - 1:
-            timeline.append(
-                {
-                    "elapsed_sec": round(time.perf_counter() - t_start, 2),
-                    "latency_ms": round(lat_ms, 3),
-                    "process_cpu_pct": 0.0,
-                    "system_cpu_pct": 0.0,
-                    "rss_memory_mb": _rss_mb(),
-                    "temp_c": None,
-                }
-            )
-    elapsed = time.perf_counter() - t_start
+    native_handle = engine.native_handles.get("full")
+    if native_handle is not None:
+        latencies, elapsed_ms = native_handle.benchmark(X_pool, req.iterations)
+        elapsed = elapsed_ms / 1000.0
+        for i, lat_ms in enumerate(latencies):
+            if i % stride == 0 or i == req.iterations - 1:
+                timeline.append(
+                    {
+                        "elapsed_sec": round((i / max(1, req.iterations)) * elapsed, 4),
+                        "latency_ms": round(lat_ms, 4),
+                        "process_cpu_pct": 0.0,
+                        "system_cpu_pct": 0.0,
+                        "rss_memory_mb": _rss_mb(),
+                        "temp_c": None,
+                    }
+                )
+    else:
+        latencies = []
+        t_start = time.perf_counter()
+        for i in range(req.iterations):
+            res = engine.infer(full_mdl, X_pool[i % len(X_pool)], thr, force_python=True)
+            lat_ms = res["latency_ms"]
+            latencies.append(lat_ms)
+            if i % stride == 0 or i == req.iterations - 1:
+                timeline.append(
+                    {
+                        "elapsed_sec": round(time.perf_counter() - t_start, 3),
+                        "latency_ms": round(lat_ms, 4),
+                        "process_cpu_pct": 0.0,
+                        "system_cpu_pct": 0.0,
+                        "rss_memory_mb": _rss_mb(),
+                        "temp_c": None,
+                    }
+                )
+        elapsed = time.perf_counter() - t_start
 
     arr = sorted(latencies)
     n = len(arr)
 
     def pct(p: float) -> float:
         idx = min(n - 1, max(0, int(round((p / 100.0) * (n - 1)))))
-        return round(arr[idx], 3)
+        return round(arr[idx], 4)
+
+    p50_ms = pct(50)
+    sklearn_ref_ms = float(engine.benchmark.get("latency_ms", {}).get("p50", 14.896))
 
     return {
         "iterations": req.iterations,
-        "elapsed_sec": round(elapsed, 3),
+        "elapsed_sec": round(elapsed, 4),
         "throughput_windows_per_sec": round(req.iterations / max(elapsed, 1e-6), 1),
+        "inference_engine": engine.engine_name,
         "latency_ms": {
-            "p50": pct(50),
+            "p50": p50_ms,
             "p95": pct(95),
             "p99": pct(99),
-            "mean": round(sum(arr) / n, 3),
-            "max": round(arr[-1], 3),
+            "mean": round(sum(arr) / n, 4),
+            "max": round(arr[-1], 4),
+        },
+        "engine_comparison": {
+            "active_engine": engine.engine_name,
+            "active_p50_ms": p50_ms,
+            "python_mean_ms": round(py_mean_ms, 4),
+            "sklearn_p50_ms": round(sklearn_ref_ms, 3),
+            "speedup_vs_sklearn": round(sklearn_ref_ms / max(p50_ms, 1e-5), 1),
+            "speedup_vs_python": round(py_mean_ms / max(p50_ms, 1e-5), 1),
         },
         "system_cpu_pct": 0.0,
         "process_rss_mb": _rss_mb(),

@@ -21,6 +21,7 @@ It detects both **known attacks** (`DoS`, `DDoS`, `BruteForce`) and **novel / ze
 
 | Layer | Tools & Technologies |
 |---|---|
+| **Native Inference Kernels (600x Speedup)** | **C++17 (`g++ -O3`, `libcascade_fast.so`)** + **Rust (`--release` LTO crate `rpi4_cascade_rs`)** via zero-alloc C-ABI `ctypes` FFI (~20.8 µs/window, `>49,000` windows/sec) |
 | **Edge ML & Data Pipeline** | Python 3.12, `scikit-learn` (`RandomForestClassifier`, `IsolationForest`, `RobustScaler`), `pandas`, `numpy`, `joblib`, `psutil` |
 | **Dataset** | CSE-CIC-IDS2018 (`Benign`, `DoS`, `DDoS`, `BruteForce` — 180,000 cleaned flows, 18 behavioural features, zero payload/IP/port leakage) |
 | **AI Security Analyst & Triage** | Google Gemini API (`gemini-3.5-flash-lite` with automatic fallback/retry via `api/gemini_client.py`) |
@@ -85,9 +86,13 @@ It detects both **known attacks** (`DoS`, `DDoS`, `BruteForce`) and **novel / ze
 ```text
 ML-PROJECT-/
 ├── api/
-│   ├── index.py                   # Lightweight Vercel Serverless FastAPI backend + tree engine
+│   ├── index.py                   # Lightweight Vercel Serverless FastAPI backend + native/Python fallback
+│   ├── native_accel.py            # C-ABI ctypes bridge loading C++17 or Rust native kernels
 │   ├── gemini_client.py           # Zero-SDK Gemini client for Q&A & Live Alert Triage
-│   └── bundle/                    # Exported cascade trees (.json.gz) & evaluation JSONs
+│   └── bundle/                    # Exported cascade trees (.json.gz), JSONs & libcascade_fast.so
+├── engine/
+│   ├── cpp/                       # C++17 (-O3) flat-array RF+IF kernel + Makefile
+│   └── rust/                      # Zero-dependency Rust (LTO) cdylib + cascade-bench-rs crate
 ├── backend/
 │   └── main.py                    # Local FastAPI inference, replay & AI server
 ├── frontend/

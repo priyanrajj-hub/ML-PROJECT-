@@ -157,6 +157,7 @@ export interface InferenceResult {
   if_threshold: number;
   threshold_margin: number;
   latency_ms: number;
+  inference_engine?: string;
   model_mode?: string;
   target_fpr?: number;
 }

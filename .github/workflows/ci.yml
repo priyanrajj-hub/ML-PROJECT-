@@ -28,12 +28,23 @@ jobs:
           npm ci
           npm run build
 
+      - name: Compile C++17 (-O3) native cascade kernel
+        run: |
+          make -C engine/cpp
+          cp engine/cpp/libcascade_fast.so api/bundle/libcascade_fast.so
+
+      - name: Test & benchmark Rust (--release LTO) cascade kernel
+        run: |
+          cd engine/rust
+          cargo test --release
+          cargo run --release
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Verify serverless API & 2-stage cascade bundle
+      - name: Verify serverless API & native C++/Rust cascade engine
         run: |
           pip install -r requirements.txt httpx
           python - <<'EOF'
@@ -46,13 +57,15 @@ jobs:
               data = h.json()
               assert data["model_loaded"] is True
               assert data["feature_count"] == 18
+              assert "Native" in data["inference_engine"], data
 
               r = client.post("/api/replay/next", json={"scenario": "novel_DoS", "target_fpr": 0.01})
               assert r.status_code == 200, r.text
               win = r.json()
               assert win["inference"]["alert"] == "Unknown anomaly"
 
-              p = client.post("/api/predict", json={"features": win["features"], "model_mode": win["model_mode"], "target_fpr": 0.01})
-              assert p.status_code == 200, p.text
-              print("CI verified:", data, win["inference"]["alert"])
+              b = client.post("/api/benchmark/run", json={"iterations": 300})
+              assert b.status_code == 200, b.text
+              bm = b.json()
+              print("CI verified:", data["inference_engine"], bm["latency_ms"], bm["engine_comparison"])
           EOF

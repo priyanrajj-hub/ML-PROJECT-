@@ -332,10 +332,15 @@ export const LiveGatewayView: React.FC<Props> = ({
         <div className="rounded-lg border border-[#232838] border-l-2 border-l-blue-400 bg-[#13161f] p-3.5">
           <div className="text-[11px] font-medium text-slate-400">Inference Latency</div>
           <div className="mt-1 font-mono text-2xl font-semibold text-blue-300">
-            {stats.avgLat.toFixed(1)} <span className="text-xs font-normal text-slate-400">ms</span>
+            {stats.avgLat < 1
+              ? `${(stats.avgLat * 1000).toFixed(0)} `
+              : `${stats.avgLat.toFixed(1)} `}
+            <span className="text-xs font-normal text-slate-400">
+              {stats.avgLat < 1 ? 'µs' : 'ms'}
+            </span>
           </div>
-          <div className="text-[10px] text-slate-500">
-            p95 {benchmark?.latency_ms.p95 ?? '—'} ms / 5000 ms
+          <div className="text-[10px] text-slate-500 truncate">
+            {activeEvent?.inference.inference_engine ?? 'Native / Python'} · / 5000 ms
           </div>
         </div>
 
@@ -682,7 +687,9 @@ export const LiveGatewayView: React.FC<Props> = ({
                       )}
                     </td>
                     <td className="px-4 py-2 text-right font-mono text-blue-300">
-                      {ev.inference.latency_ms.toFixed(2)} ms
+                      {ev.inference.latency_ms < 0.5
+                        ? `${(ev.inference.latency_ms * 1000).toFixed(0)} µs`
+                        : `${ev.inference.latency_ms.toFixed(2)} ms`}
                     </td>
                   </tr>
                 );

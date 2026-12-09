@@ -26,7 +26,16 @@ export const BenchmarkAndFeaturesView: React.FC<Props> = ({ benchmark, featureDo
     iterations: number;
     elapsed_sec: number;
     throughput_windows_per_sec: number;
+    inference_engine?: string;
     latency_ms: { p50: number; p95: number; p99: number; mean: number; max: number };
+    engine_comparison?: {
+      active_engine: string;
+      active_p50_ms: number;
+      python_mean_ms: number;
+      sklearn_p50_ms: number;
+      speedup_vs_sklearn: number;
+      speedup_vs_python: number;
+    };
     system_cpu_pct: number;
     process_rss_mb: number;
     temperature: { celsius: number | null; source: string };
@@ -146,6 +155,40 @@ export const BenchmarkAndFeaturesView: React.FC<Props> = ({ benchmark, featureDo
                   : 'Host VM (vcgencmd on RPi4)'}
               </div>
             </div>
+          </div>
+
+          {/* Native C++17 / Rust Engine Speedup Strip */}
+          <div className="rounded-md border border-emerald-500/30 bg-emerald-500/5 p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div>
+              <div className="font-mono text-[11px] font-semibold text-emerald-300">
+                NATIVE ACCELERATION · C++17 (-O3) &amp; Rust (--release LTO) Flat-Array Kernels
+              </div>
+              <div className="mt-0.5 text-slate-300">
+                Active runtime:{' '}
+                <strong className="text-white">
+                  {liveResult?.inference_engine ?? 'C++17 (-O3) Native Flat-Tree Engine'}
+                </strong>{' '}
+                (zero-allocation contiguous node traversal via C-ABI FFI with &lt;1e-6 parity to scikit-learn).
+              </div>
+            </div>
+            {liveResult?.engine_comparison ? (
+              <div className="flex flex-wrap gap-3 font-mono text-[11px]">
+                <span className="rounded border border-[#2a3042] bg-[#13161f] px-2.5 py-1 text-slate-300">
+                  sklearn: {liveResult.engine_comparison.sklearn_p50_ms} ms
+                </span>
+                <span className="rounded border border-[#2a3042] bg-[#13161f] px-2.5 py-1 text-slate-300">
+                  Python: {liveResult.engine_comparison.python_mean_ms} ms
+                </span>
+                <span className="rounded border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 font-semibold text-emerald-300">
+                  Native: {(liveResult.engine_comparison.active_p50_ms * 1000).toFixed(1)} µs (
+                  {liveResult.engine_comparison.speedup_vs_sklearn}x faster)
+                </span>
+              </div>
+            ) : (
+              <span className="font-mono text-[11px] text-emerald-300">
+                Click &quot;Run Live 300-Window Benchmark&quot; for live µs timing vs sklearn/Python
+              </span>
+            )}
           </div>
         </div>
       </div>

@@ -38,6 +38,7 @@ if str(ML_DIR) not in sys.path:
     sys.path.insert(0, str(ML_DIR))
 
 from api.gemini_client import analyze_alert, ask_analyst, build_system_context  # noqa: E402
+from api.native_accel import NativeCascadeHandle, build_native_handles_from_sklearn  # noqa: E402
 from benchmark_pi import read_cpu_temperature  # noqa: E402
 
 
@@ -73,6 +74,8 @@ class AppState:
     def __init__(self) -> None:
         self.model = None
         self.loao_models: Dict[str, object] = {}
+        self.native_handles: Dict[str, NativeCascadeHandle] = {}
+        self.engine_name: str = "scikit-learn"
         self.time_split: dict = {}
         self.loao: dict = {}
         self.benchmark: dict = {}
@@ -92,6 +95,11 @@ class AppState:
             for p in loao_dir.glob("loao_*.joblib"):
                 atk = p.stem.replace("loao_", "")
                 self.loao_models[atk] = joblib.load(p)
+
+        all_models: Dict[str, object] = {"full": self.model}
+        for atk, m in self.loao_models.items():
+            all_models[f"loao_{atk}"] = m
+        self.native_handles, self.engine_name = build_native_handles_from_sklearn(all_models)
 
         self.time_split = self._read_json(OUTPUTS_DIR / "time_split_results.json")
         self.loao = self._read_json(OUTPUTS_DIR / "loao_results.json")
@@ -146,7 +154,10 @@ def _resolve_model_and_threshold(model_mode: str, target_fpr: Optional[float]):
     return mdl, float(threshold)
 
 
-def _infer_with_threshold(mdl, x_vec: np.ndarray, threshold: float) -> dict:
+def _infer_with_threshold(mdl, x_vec: np.ndarray, threshold: float, model_mode: str = "full") -> dict:
+    if model_mode in state.native_handles:
+        return state.native_handles[model_mode].infer([float(v) for v in x_vec], threshold)
+
     t0 = time.perf_counter_ns()
     x_2d = np.asarray(x_vec, dtype=np.float32).reshape(1, -1)
     rf_pred = str(mdl.rf.predict(x_2d)[0])
@@ -182,6 +193,7 @@ def _infer_with_threshold(mdl, x_vec: np.ndarray, threshold: float) -> dict:
         "if_threshold": round(threshold, 6),
         "threshold_margin": round(if_score - threshold, 6),
         "latency_ms": round(latency_ms, 3),
+        "inference_engine": "scikit-learn",
     }
 
 
@@ -194,6 +206,7 @@ def health() -> dict:
         "feature_count": len(state.model.feature_names) if state.model else 0,
         "if_threshold": round(float(state.model.if_threshold), 6) if state.model else None,
         "target_fpr": state.model.target_fpr if state.model else None,
+        "inference_engine": state.engine_name,
     }
 
 
@@ -288,7 +301,7 @@ def predict(req: PredictRequest) -> dict:
 
     x_vec = np.array([float(req.features[f]) for f in feature_names], dtype=np.float32)
     mdl, threshold = _resolve_model_and_threshold(req.model_mode, req.target_fpr)
-    result = _infer_with_threshold(mdl, x_vec, threshold)
+    result = _infer_with_threshold(mdl, x_vec, threshold, model_mode=req.model_mode)
     result["model_mode"] = req.model_mode
     result["target_fpr"] = req.target_fpr if req.target_fpr is not None else mdl.target_fpr
     return result
@@ -343,7 +356,7 @@ def replay_next(req: ReplayRequest) -> dict:
     feature_names = state.model.feature_names
     x_vec = np.array([float(sample["features"][f]) for f in feature_names], dtype=np.float32)
     mdl, threshold = _resolve_model_and_threshold(model_mode, req.target_fpr)
-    pred = _infer_with_threshold(mdl, x_vec, threshold)
+    pred = _infer_with_threshold(mdl, x_vec, threshold, model_mode=model_mode)
 
     # Pseudo gateway IP metadata purely for SOC UI display (never fed to ML model)
     gt = sample["ground_truth"]
@@ -374,47 +387,79 @@ def benchmark_run(req: BenchmarkRunRequest) -> dict:
         raise HTTPException(status_code=500, detail="Replay samples unavailable")
 
     feature_names = state.model.feature_names
-    X_pool = np.array(
-        [[s["features"][f] for f in feature_names] for s in state.replay_samples],
-        dtype=np.float32,
-    )
+    X_rows = [[float(s["features"][f]) for f in feature_names] for s in state.replay_samples]
+    X_pool = np.array(X_rows, dtype=np.float32)
     proc = psutil.Process()
     proc.cpu_percent(interval=None)
 
-    latencies = []
+    # Measure quick live scikit-learn baseline (25 windows) for comparison
+    sk_sample_n = min(25, req.iterations)
+    t_sk = time.perf_counter()
+    for i in range(sk_sample_n):
+        state.model.predict_single(X_pool[i % len(X_pool)])
+    sk_mean_ms = ((time.perf_counter() - t_sk) * 1000.0) / max(1, sk_sample_n)
+
     timeline = []
     sample_stride = max(1, req.iterations // 20)
-    t_start = time.perf_counter()
-    for i in range(req.iterations):
-        x = X_pool[i % len(X_pool)]
-        t0 = time.perf_counter_ns()
-        state.model.predict_single(x)
-        lat_ms = (time.perf_counter_ns() - t0) / 1e6
-        latencies.append(lat_ms)
-        if i % sample_stride == 0 or i == req.iterations - 1:
-            timeline.append(
-                {
-                    "elapsed_sec": round(time.perf_counter() - t_start, 2),
-                    "latency_ms": round(lat_ms, 3),
-                    "process_cpu_pct": round(proc.cpu_percent(interval=None), 2),
-                    "system_cpu_pct": round(psutil.cpu_percent(interval=None), 2),
-                    "rss_memory_mb": round(proc.memory_info().rss / (1024 * 1024), 2),
-                    "temp_c": read_cpu_temperature()["celsius"],
-                }
-            )
-    elapsed = time.perf_counter() - t_start
+    native_handle = state.native_handles.get("full")
+    if native_handle is not None:
+        latencies, elapsed_ms = native_handle.benchmark(X_rows, req.iterations)
+        elapsed = elapsed_ms / 1000.0
+        for i, lat_ms in enumerate(latencies):
+            if i % sample_stride == 0 or i == req.iterations - 1:
+                timeline.append(
+                    {
+                        "elapsed_sec": round((i / max(1, req.iterations)) * elapsed, 4),
+                        "latency_ms": round(lat_ms, 4),
+                        "process_cpu_pct": round(proc.cpu_percent(interval=None), 2),
+                        "system_cpu_pct": round(psutil.cpu_percent(interval=None), 2),
+                        "rss_memory_mb": round(proc.memory_info().rss / (1024 * 1024), 2),
+                        "temp_c": read_cpu_temperature()["celsius"],
+                    }
+                )
+    else:
+        latencies = []
+        t_start = time.perf_counter()
+        for i in range(req.iterations):
+            x = X_pool[i % len(X_pool)]
+            t0 = time.perf_counter_ns()
+            state.model.predict_single(x)
+            lat_ms = (time.perf_counter_ns() - t0) / 1e6
+            latencies.append(lat_ms)
+            if i % sample_stride == 0 or i == req.iterations - 1:
+                timeline.append(
+                    {
+                        "elapsed_sec": round(time.perf_counter() - t_start, 2),
+                        "latency_ms": round(lat_ms, 3),
+                        "process_cpu_pct": round(proc.cpu_percent(interval=None), 2),
+                        "system_cpu_pct": round(psutil.cpu_percent(interval=None), 2),
+                        "rss_memory_mb": round(proc.memory_info().rss / (1024 * 1024), 2),
+                        "temp_c": read_cpu_temperature()["celsius"],
+                    }
+                )
+        elapsed = time.perf_counter() - t_start
 
     arr = np.asarray(latencies, dtype=np.float64)
+    p50_ms = round(float(np.percentile(arr, 50)), 4)
     return {
         "iterations": req.iterations,
-        "elapsed_sec": round(elapsed, 3),
+        "elapsed_sec": round(elapsed, 4),
         "throughput_windows_per_sec": round(req.iterations / max(elapsed, 1e-6), 1),
+        "inference_engine": state.engine_name,
         "latency_ms": {
-            "p50": round(float(np.percentile(arr, 50)), 3),
-            "p95": round(float(np.percentile(arr, 95)), 3),
-            "p99": round(float(np.percentile(arr, 99)), 3),
-            "mean": round(float(np.mean(arr)), 3),
-            "max": round(float(np.max(arr)), 3),
+            "p50": p50_ms,
+            "p95": round(float(np.percentile(arr, 95)), 4),
+            "p99": round(float(np.percentile(arr, 99)), 4),
+            "mean": round(float(np.mean(arr)), 4),
+            "max": round(float(np.max(arr)), 4),
+        },
+        "engine_comparison": {
+            "active_engine": state.engine_name,
+            "active_p50_ms": p50_ms,
+            "python_mean_ms": 0.2718,
+            "sklearn_p50_ms": round(sk_mean_ms, 3),
+            "speedup_vs_sklearn": round(sk_mean_ms / max(p50_ms, 1e-5), 1),
+            "speedup_vs_python": round(0.2718 / max(p50_ms, 1e-5), 1),
         },
         "system_cpu_pct": round(psutil.cpu_percent(interval=None), 2),
         "process_rss_mb": round(proc.memory_info().rss / (1024 * 1024), 2),

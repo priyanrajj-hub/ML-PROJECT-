@@ -4,6 +4,10 @@
 
 # Python
 ml/.venv/
+
+# C++ / Rust build artifacts
+engine/rust/target/
+engine/cpp/*.o
 __pycache__/
 *.py[cod]
 

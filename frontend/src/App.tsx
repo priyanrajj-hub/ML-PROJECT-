@@ -57,6 +57,7 @@ export function App() {
   const [benchmark, setBenchmark] = useState<EdgeBenchmarkResults | null>(null);
   const [featureDocs, setFeatureDocs] = useState<FeatureDocsPayload | null>(null);
   const [latestWindow, setLatestWindow] = useState<ReplayEvent | null>(null);
+  const [inferenceEngine, setInferenceEngine] = useState<string>('C++17 (-O3)');
   const [apiStatus, setApiStatus] = useState<'loading' | 'online' | 'error'>('loading');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -64,17 +65,19 @@ export function App() {
     let cancelled = false;
     (async () => {
       try {
-        const [ts, lo, bm, fd] = await Promise.all([
+        const [ts, lo, bm, fd, hl] = await Promise.all([
           api.timeSplit(),
           api.loao(),
           api.benchmark(),
           api.features(),
+          api.health(),
         ]);
         if (cancelled) return;
         setTimeSplit(ts);
         setLoao(lo);
         setBenchmark(bm);
         setFeatureDocs(fd);
+        if (hl?.inference_engine) setInferenceEngine(hl.inference_engine);
         setApiStatus('online');
       } catch (e: any) {
         if (cancelled) return;
@@ -120,6 +123,15 @@ export function App() {
                       timeSplit.macro_f1 * 100
                     ).toFixed(1)}%`
                   : 'Loading...'}
+              </div>
+
+              <div className="hidden xl:flex items-center gap-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] text-emerald-300">
+                <Cpu className="h-3.5 w-3.5" />
+                {inferenceEngine.includes('C++')
+                  ? 'C++17 -O3 Engine'
+                  : inferenceEngine.includes('Rust')
+                  ? 'Rust LTO Engine'
+                  : inferenceEngine}
               </div>
 
               <button

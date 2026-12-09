@@ -19,7 +19,14 @@ async function fetchJson<T>(url: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  health: () => fetchJson<{ status: string; model_loaded: boolean; feature_count: number; if_threshold: number }>('/api/health'),
+  health: () =>
+    fetchJson<{
+      status: string;
+      model_loaded: boolean;
+      feature_count: number;
+      if_threshold: number;
+      inference_engine?: string;
+    }>('/api/health'),
   overview: () => fetchJson<Record<string, any>>('/api/overview'),
   timeSplit: () => fetchJson<TimeSplitResults>('/api/metrics/time-split'),
   loao: () => fetchJson<LoaoResults>('/api/metrics/loao'),
@@ -48,7 +55,16 @@ export const api = {
       iterations: number;
       elapsed_sec: number;
       throughput_windows_per_sec: number;
+      inference_engine?: string;
       latency_ms: { p50: number; p95: number; p99: number; mean: number; max: number };
+      engine_comparison?: {
+        active_engine: string;
+        active_p50_ms: number;
+        python_mean_ms: number;
+        sklearn_p50_ms: number;
+        speedup_vs_sklearn: number;
+        speedup_vs_python: number;
+      };
       system_cpu_pct: number;
       process_rss_mb: number;
       temperature: { celsius: number | null; source: string };
