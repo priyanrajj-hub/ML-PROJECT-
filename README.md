@@ -108,6 +108,9 @@ ML-PROJECT-/
     ├── export_vercel_trees.py     # Pure-Python tree bundle exporter for serverless inference
     ├── build_cinema_video.py      # Cinema explainer video generator (edge-tts + Pillow + ffmpeg)
     ├── benchmark_pi.py            # Per-window latency (p50/p95/p99), CPU, RAM, temp
+    ├── pi_gateway_live.py         # Raspberry Pi raw-socket L3/L4 sniffer -> 5s windows -> Cascade
+    ├── setup_pi.sh                # Raspberry Pi OS (ARM64) venv, C++/Rust compile & self-test
+    ├── requirements.txt           # Full Python deps for Raspberry Pi 4 training & gateway
     └── fetch_cse_cic_ids2018.py   # Stratified downloader for CSE-CIC-IDS2018 CSVs
 ```
 
@@ -115,13 +118,25 @@ ML-PROJECT-/
 
 ## Quickstart
 
-### 1. Run ML Training, LOAO Experiments & Benchmark
+### 1. Setup on Raspberry Pi 4 (ARM64 Python Gateway + Native Engine)
+```bash
+# Clones repo, installs ml/requirements.txt, compiles native ARM64 C++/Rust kernel, runs self-test
+bash ml/setup_pi.sh
+
+# Live Raspberry Pi 4 packet header capture on eth0 (zero payload inspection, 5s windows/IP)
+sudo ml/.venv/bin/python ml/pi_gateway_live.py --iface eth0 --target-fpr 0.01 --log-jsonl ml/outputs/pi_live_alerts.jsonl
+
+# Offline packet-parser -> 18-feature -> cascade self-test (no root needed)
+ml/.venv/bin/python ml/pi_gateway_live.py --self-test --engine auto
+```
+
+### 2. Run ML Training, LOAO Experiments & Benchmark
 ```bash
 ml/.venv/bin/python ml/experiments.py
 ml/.venv/bin/python ml/benchmark_pi.py --duration 15
 ```
 
-### 2. Build Frontend & Launch Full-Stack Demo (Single Server)
+### 3. Build Frontend & Launch Full-Stack Demo (Single Server)
 ```bash
 # Optional: enable local Gemini AI Security Analyst & Alert Triage
 export GEMINI_API_KEY="your-gemini-api-key"

@@ -69,3 +69,5 @@ jobs:
               bm = b.json()
               print("CI verified:", data["inference_engine"], bm["latency_ms"], bm["engine_comparison"])
           EOF
+          python ml/pi_gateway_live.py --self-test --engine native
+          python ml/pi_gateway_live.py --self-test --engine python
