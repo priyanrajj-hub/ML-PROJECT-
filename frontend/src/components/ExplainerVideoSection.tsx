@@ -87,7 +87,7 @@ export const ExplainerVideoSection: React.FC = () => {
               controls
               playsInline
               preload="metadata"
-              poster="/explainer_poster.png"
+              poster="https://raw.githubusercontent.com/priyanrajj-hub/ML-PROJECT-/main/frontend/public/explainer_poster.png"
               className="h-full w-full object-contain"
               onTimeUpdate={(e) => {
                 const t = e.currentTarget.currentTime;
@@ -99,6 +99,10 @@ export const ExplainerVideoSection: React.FC = () => {
               }}
             >
               <source src="/explainer.mp4" type="video/mp4" />
+              <source
+                src="https://raw.githubusercontent.com/priyanrajj-hub/ML-PROJECT-/main/frontend/public/explainer.mp4"
+                type="video/mp4"
+              />
               <track kind="captions" src="/captions.vtt" srcLang="en" label="English" default />
             </video>
           </div>

@@ -14,6 +14,7 @@ import math
 import os
 import resource
 import time
+import urllib.request
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -57,7 +58,11 @@ class PureCascadeEngine:
             return
         trees_path = BUNDLE_DIR / "cascade_trees.json.gz"
         if not trees_path.exists():
-            raise RuntimeError(f"Missing bundle file: {trees_path}")
+            tmp_path = Path("/tmp/cascade_trees.json.gz")
+            if not tmp_path.exists():
+                url = "https://raw.githubusercontent.com/priyanrajj-hub/ML-PROJECT-/main/api/bundle/cascade_trees.json.gz"
+                urllib.request.urlretrieve(url, tmp_path)
+            trees_path = tmp_path
         with gzip.open(trees_path, "rt", encoding="utf-8") as gz:
             payload = json.load(gz)
         self.feature_names = payload["feature_names"]
