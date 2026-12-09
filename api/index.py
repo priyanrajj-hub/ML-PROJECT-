@@ -78,7 +78,14 @@ class PureCascadeEngine:
     def _read_json(name: str, default=None):
         p = BUNDLE_DIR / name
         if not p.exists():
-            return {} if default is None else default
+            tmp_p = Path("/tmp") / name
+            if not tmp_p.exists():
+                url = f"https://raw.githubusercontent.com/priyanrajj-hub/ML-PROJECT-/main/api/bundle/{name}"
+                try:
+                    urllib.request.urlretrieve(url, tmp_p)
+                except Exception:
+                    return {} if default is None else default
+            p = tmp_p
         with open(p) as f:
             return json.load(f)
 

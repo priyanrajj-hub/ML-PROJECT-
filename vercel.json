@@ -5,8 +5,7 @@
   "outputDirectory": "frontend/dist",
   "functions": {
     "api/index.py": {
-      "maxDuration": 30,
-      "includeFiles": "api/bundle/**"
+      "maxDuration": 30
     }
   },
   "rewrites": [
