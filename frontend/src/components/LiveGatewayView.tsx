@@ -2,11 +2,14 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
+  Bot,
   Info,
   Pause,
   Play,
+  ShieldAlert,
   ShieldCheck,
   SkipForward,
+  Sparkles,
 } from 'lucide-react';
 import {
   Area,
@@ -19,7 +22,7 @@ import {
   YAxis,
 } from 'recharts';
 import { api } from '../api';
-import type { EdgeBenchmarkResults, ReplayEvent, TimeSplitResults } from '../types';
+import type { AiAlertResponse, EdgeBenchmarkResults, ReplayEvent, TimeSplitResults } from '../types';
 
 interface Props {
   timeSplit: TimeSplitResults | null;
@@ -27,6 +30,8 @@ interface Props {
   targetFpr: number;
   onChangeTargetFpr: (fpr: number) => void;
   onOpenDocs: () => void;
+  onActiveEventChange?: (ev: ReplayEvent | null) => void;
+  onOpenAiAnalyst?: () => void;
 }
 
 const SCENARIOS = [
@@ -53,6 +58,8 @@ export const LiveGatewayView: React.FC<Props> = ({
   targetFpr,
   onChangeTargetFpr,
   onOpenDocs,
+  onActiveEventChange,
+  onOpenAiAnalyst,
 }) => {
   const [running, setRunning] = useState(true);
   const [speedMs, setSpeedMs] = useState(1100);
@@ -61,7 +68,23 @@ export const LiveGatewayView: React.FC<Props> = ({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [followLatest, setFollowLatest] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [aiAlert, setAiAlert] = useState<AiAlertResponse | null>(null);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
+
+  const handleAnalyzeAlert = async (ev: ReplayEvent) => {
+    setAiLoading(true);
+    setAiError(null);
+    try {
+      const res = await api.aiAlert(ev);
+      setAiAlert(res);
+    } catch (e: any) {
+      setAiError(e?.message ?? 'Gemini alert analysis failed');
+    } finally {
+      setAiLoading(false);
+    }
+  };
 
   const fetchNextWindow = async (activeScenario: string, activeFpr: number) => {
     try {
@@ -101,6 +124,10 @@ export const LiveGatewayView: React.FC<Props> = ({
     }
     return events[0] ?? null;
   }, [events, selectedId, followLatest]);
+
+  useEffect(() => {
+    onActiveEventChange?.(activeEvent);
+  }, [activeEvent, onActiveEventChange]);
 
   const stats = useMemo(() => {
     const total = events.length || 1;
@@ -493,17 +520,39 @@ export const LiveGatewayView: React.FC<Props> = ({
                 </div>
               </div>
 
-              <div className="px-4 pb-4 grid grid-cols-3 gap-2 text-[11px]">
-                {[
-                  ['Pkts/s', activeEvent.features['Flow Pkts/s']?.toFixed(1)],
-                  ['Bytes/s', activeEvent.features['Flow Byts/s']?.toFixed(1)],
-                  ['SYN Flags', activeEvent.features['SYN Flag Cnt']?.toFixed(0)],
-                ].map(([k, v]) => (
-                  <div key={String(k)} className="rounded border border-[#232838] bg-[#181c27] px-2.5 py-1.5">
-                    <div className="text-[10px] text-slate-500 uppercase">{k}</div>
-                    <div className="font-mono font-semibold text-slate-100">{v}</div>
-                  </div>
-                ))}
+              <div className="px-4 pb-4 space-y-2.5">
+                <div className="grid grid-cols-3 gap-2 text-[11px]">
+                  {[
+                    ['Pkts/s', activeEvent.features['Flow Pkts/s']?.toFixed(1)],
+                    ['Bytes/s', activeEvent.features['Flow Byts/s']?.toFixed(1)],
+                    ['SYN Flags', activeEvent.features['SYN Flag Cnt']?.toFixed(0)],
+                  ].map(([k, v]) => (
+                    <div key={String(k)} className="rounded border border-[#232838] bg-[#181c27] px-2.5 py-1.5">
+                      <div className="text-[10px] text-slate-500 uppercase">{k}</div>
+                      <div className="font-mono font-semibold text-slate-100">{v}</div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => handleAnalyzeAlert(activeEvent)}
+                    disabled={aiLoading}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded border border-blue-500/40 bg-blue-500/15 px-3 py-1.5 text-xs font-medium text-blue-200 hover:bg-blue-500/25 disabled:opacity-50 transition"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    {aiLoading ? 'Analyzing with Gemini...' : 'AI Alert Triage'}
+                  </button>
+                  {onOpenAiAnalyst && (
+                    <button
+                      onClick={onOpenAiAnalyst}
+                      className="inline-flex items-center gap-1.5 rounded border border-[#2d3548] bg-[#181c27] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-blue-500/50 transition"
+                    >
+                      <Bot className="h-3.5 w-3.5 text-blue-400" />
+                      Ask AI
+                    </button>
+                  )}
+                </div>
               </div>
             </>
           ) : (
@@ -511,6 +560,64 @@ export const LiveGatewayView: React.FC<Props> = ({
           )}
         </div>
       </div>
+
+      {/* Gemini AI Alert Triage Panel (renders when triggered) */}
+      {(aiAlert || aiError) && (
+        <div className="rounded-lg border border-blue-500/40 bg-[#13161f] overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#232838] bg-[#191d28] px-4 py-2.5">
+            <div className="flex items-center gap-2">
+              <ShieldAlert className="h-4 w-4 text-blue-400" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-100">
+                Gemini AI Alert Triage {aiAlert?.window_id ? `· ${aiAlert.window_id}` : ''}
+              </span>
+            </div>
+            {aiAlert && (
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-[10px] text-slate-400">{aiAlert.model}</span>
+                <span
+                  className={`rounded border px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                    aiAlert.severity === 'CRITICAL' || aiAlert.severity === 'HIGH'
+                      ? 'border-red-500/40 bg-red-500/15 text-red-300'
+                      : aiAlert.severity === 'MEDIUM'
+                      ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
+                      : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                  }`}
+                >
+                  {aiAlert.severity}
+                </span>
+              </div>
+            )}
+          </div>
+          {aiError ? (
+            <div className="p-3.5 text-xs text-red-300">{aiError}</div>
+          ) : (
+            aiAlert && (
+              <div className="p-4 grid grid-cols-1 gap-4 lg:grid-cols-12 text-xs">
+                <div className="lg:col-span-7 space-y-2">
+                  <div className="text-sm font-semibold text-white">{aiAlert.headline}</div>
+                  <p className="text-slate-300 leading-relaxed">{aiAlert.explanation}</p>
+                  <div className="rounded border border-[#232838] bg-[#181c27] px-3 py-2 text-[11px] text-slate-400">
+                    <strong className="text-slate-200">False-Positive Verification:</strong>{' '}
+                    {aiAlert.false_positive_check}
+                  </div>
+                </div>
+                <div className="lg:col-span-5 rounded border border-[#232838] bg-[#181c27] p-3">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-blue-300 mb-2">
+                    Raspberry Pi Gateway Mitigation Steps
+                  </div>
+                  <ul className="space-y-1.5 text-[11px] text-slate-200">
+                    {(aiAlert.mitigation_steps ?? []).map((step, idx) => (
+                      <li key={idx} className="font-mono leading-snug">
+                        {idx + 1}. {step}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )
+          )}
+        </div>
+      )}
 
       {/* Dense Grafana-style Event Table */}
       <div className="rounded-lg border border-[#232838] bg-[#13161f] overflow-hidden">

@@ -22,6 +22,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+from api.gemini_client import analyze_alert, ask_analyst, build_system_context
+
 BUNDLE_DIR = Path(__file__).resolve().parent / "bundle"
 
 
@@ -38,6 +40,16 @@ class ReplayRequest(BaseModel):
 
 class BenchmarkRunRequest(BaseModel):
     iterations: int = Field(default=300, ge=50, le=2000)
+
+
+class AiAskRequest(BaseModel):
+    question: str = Field(..., min_length=2, max_length=2000)
+    window_context: Optional[dict] = None
+    history: Optional[List[Dict[str, str]]] = None
+
+
+class AiAlertRequest(BaseModel):
+    window_event: dict
 
 
 class PureCascadeEngine:
@@ -376,3 +388,23 @@ def benchmark_run(req: BenchmarkRunRequest) -> dict:
         "temperature": {"celsius": None, "source": "serverless (run benchmark_pi.py on Pi 4)"},
         "timeline": timeline,
     }
+
+
+@app.post("/api/ai/ask")
+def ai_ask(req: AiAskRequest) -> dict:
+    engine.ensure_loaded()
+    ctx = build_system_context(engine.time_split, engine.loao, engine.benchmark, engine.feature_docs)
+    try:
+        return ask_analyst(req.question, ctx, window_context=req.window_context, history=req.history)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc))
+
+
+@app.post("/api/ai/alert")
+def ai_alert(req: AiAlertRequest) -> dict:
+    engine.ensure_loaded()
+    ctx = build_system_context(engine.time_split, engine.loao, engine.benchmark, engine.feature_docs)
+    try:
+        return analyze_alert(req.window_event, ctx)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc))

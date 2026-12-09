@@ -1,4 +1,6 @@
 import type {
+  AiAlertResponse,
+  AiAskResponse,
   EdgeBenchmarkResults,
   FeatureDocsPayload,
   InferenceResult,
@@ -62,5 +64,21 @@ export const api = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ iterations }),
+    }),
+  aiAsk: (
+    question: string,
+    window_context?: ReplayEvent | null,
+    history?: { role: string; text: string }[]
+  ) =>
+    fetchJson<AiAskResponse>('/api/ai/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question, window_context: window_context ?? null, history: history ?? [] }),
+    }),
+  aiAlert: (window_event: ReplayEvent) =>
+    fetchJson<AiAlertResponse>('/api/ai/alert', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ window_event }),
     }),
 };

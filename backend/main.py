@@ -31,10 +31,13 @@ ML_DIR = ROOT_DIR / "ml"
 OUTPUTS_DIR = ML_DIR / "outputs"
 FRONTEND_DIST = ROOT_DIR / "frontend" / "dist"
 
-# Ensure ml/ modules are importable when unpickling joblib models
+# Ensure ml/ and root/ are importable when unpickling joblib models and calling gemini_client
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 if str(ML_DIR) not in sys.path:
     sys.path.insert(0, str(ML_DIR))
 
+from api.gemini_client import analyze_alert, ask_analyst, build_system_context  # noqa: E402
 from benchmark_pi import read_cpu_temperature  # noqa: E402
 
 
@@ -54,6 +57,16 @@ class ReplayRequest(BaseModel):
 
 class BenchmarkRunRequest(BaseModel):
     iterations: int = Field(default=300, ge=50, le=5000)
+
+
+class AiAskRequest(BaseModel):
+    question: str = Field(..., min_length=2, max_length=2000)
+    window_context: Optional[dict] = None
+    history: Optional[List[Dict[str, str]]] = None
+
+
+class AiAlertRequest(BaseModel):
+    window_event: dict
 
 
 class AppState:
@@ -408,6 +421,24 @@ def benchmark_run(req: BenchmarkRunRequest) -> dict:
         "temperature": read_cpu_temperature(),
         "timeline": timeline,
     }
+
+
+@app.post("/api/ai/ask")
+def ai_ask(req: AiAskRequest) -> dict:
+    ctx = build_system_context(state.time_split, state.loao, state.benchmark, state.feature_docs)
+    try:
+        return ask_analyst(req.question, ctx, window_context=req.window_context, history=req.history)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc))
+
+
+@app.post("/api/ai/alert")
+def ai_alert(req: AiAlertRequest) -> dict:
+    ctx = build_system_context(state.time_split, state.loao, state.benchmark, state.feature_docs)
+    try:
+        return analyze_alert(req.window_event, ctx)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=str(exc))
 
 
 if FRONTEND_DIST.exists():

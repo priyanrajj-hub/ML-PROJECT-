@@ -171,3 +171,19 @@ export interface ReplayEvent {
   features: Record<string, number>;
   inference: InferenceResult;
 }
+
+export interface AiAskResponse {
+  answer: string;
+  model: string;
+  grounded_in_window?: string | null;
+}
+
+export interface AiAlertResponse {
+  severity: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW' | string;
+  headline: string;
+  explanation: string;
+  mitigation_steps: string[];
+  false_positive_check: string;
+  model: string;
+  window_id?: string;
+}

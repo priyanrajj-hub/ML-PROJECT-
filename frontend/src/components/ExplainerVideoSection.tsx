@@ -43,6 +43,16 @@ export const ExplainerVideoSection: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [activeChapter, setActiveChapter] = useState(0);
 
+  const isLocal =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost');
+  const videoSrc = isLocal
+    ? '/explainer.mp4'
+    : 'https://raw.githubusercontent.com/priyanrajj-hub/ML-PROJECT-/main/frontend/public/explainer.mp4';
+  const posterSrc = isLocal
+    ? '/explainer_poster.png'
+    : 'https://raw.githubusercontent.com/priyanrajj-hub/ML-PROJECT-/main/frontend/public/explainer_poster.png';
+
   const seekTo = (sec: number, idx: number) => {
     setActiveChapter(idx);
     if (videoRef.current) {
@@ -87,7 +97,7 @@ export const ExplainerVideoSection: React.FC = () => {
               controls
               playsInline
               preload="metadata"
-              poster="https://raw.githubusercontent.com/priyanrajj-hub/ML-PROJECT-/main/frontend/public/explainer_poster.png"
+              poster={posterSrc}
               className="h-full w-full object-contain"
               onTimeUpdate={(e) => {
                 const t = e.currentTarget.currentTime;
@@ -98,11 +108,7 @@ export const ExplainerVideoSection: React.FC = () => {
                 setActiveChapter(idx);
               }}
             >
-              <source src="/explainer.mp4" type="video/mp4" />
-              <source
-                src="https://raw.githubusercontent.com/priyanrajj-hub/ML-PROJECT-/main/frontend/public/explainer.mp4"
-                type="video/mp4"
-              />
+              <source src={videoSrc} type="video/mp4" />
               <track kind="captions" src="/captions.vtt" srcLang="en" label="English" default />
             </video>
           </div>
