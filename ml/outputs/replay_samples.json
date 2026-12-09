@@ -1,0 +1,4682 @@
+[
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 312848.0,
+      "Tot Fwd Pkts": 23.0,
+      "Tot Bwd Pkts": 20.0,
+      "TotLen Fwd Pkts": 1944.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 84.5217,
+      "Bwd Pkt Len Mean": 133.25,
+      "Pkt Len Mean": 104.75,
+      "Pkt Len Std": 205.4934,
+      "Flow Byts/s": 14732.3936,
+      "Flow Pkts/s": 137.4469,
+      "Flow IAT Mean": 7448.7617,
+      "Flow IAT Std": 16676.2559,
+      "Flow IAT Max": 70314.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.530408,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.088563
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 106654208.0,
+      "Tot Fwd Pkts": 14.0,
+      "Tot Bwd Pkts": 3.0,
+      "TotLen Fwd Pkts": 2530.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 180.7143,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 140.5556,
+      "Pkt Len Std": 115.3752,
+      "Flow Byts/s": 23.7215,
+      "Flow Pkts/s": 0.1594,
+      "Flow IAT Mean": 6665888.0,
+      "Flow IAT Std": 13860507.0,
+      "Flow IAT Max": 53247648.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.34099,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.65901
+      },
+      "if_anomaly_score": 0.577802,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.041168
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 16462.0,
+      "Tot Fwd Pkts": 5.0,
+      "Tot Bwd Pkts": 2.0,
+      "TotLen Fwd Pkts": 935.0,
+      "TotLen Bwd Pkts": 274.0,
+      "Fwd Pkt Len Mean": 187.0,
+      "Bwd Pkt Len Mean": 137.0,
+      "Pkt Len Mean": 151.125,
+      "Pkt Len Std": 330.9275,
+      "Flow Byts/s": 73441.8672,
+      "Flow Pkts/s": 425.2217,
+      "Flow IAT Mean": 2743.6667,
+      "Flow IAT Std": 6446.4814,
+      "Flow IAT Max": 15900.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 1.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.410994,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.207977
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 1774.0,
+      "Tot Fwd Pkts": 1.0,
+      "Tot Bwd Pkts": 1.0,
+      "TotLen Fwd Pkts": 37.0,
+      "TotLen Bwd Pkts": 53.0,
+      "Fwd Pkt Len Mean": 37.0,
+      "Bwd Pkt Len Mean": 53.0,
+      "Pkt Len Mean": 42.3333,
+      "Pkt Len Std": 9.2376,
+      "Flow Byts/s": 50732.8086,
+      "Flow Pkts/s": 1127.3958,
+      "Flow IAT Mean": 1774.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 1774.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.425481,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.193489
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 3075532.0,
+      "Tot Fwd Pkts": 3.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 0.9754,
+      "Flow IAT Mean": 1537766.0,
+      "Flow IAT Std": 721864.125,
+      "Flow IAT Max": 2048201.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 0.98595,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.01405
+      },
+      "if_anomaly_score": 0.506825,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.112146
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 12204000.0,
+      "Tot Fwd Pkts": 10.0,
+      "Tot Bwd Pkts": 13.0,
+      "TotLen Fwd Pkts": 625.0,
+      "TotLen Bwd Pkts": 1887.0,
+      "Fwd Pkt Len Mean": 62.5,
+      "Bwd Pkt Len Mean": 145.1538,
+      "Pkt Len Mean": 104.6667,
+      "Pkt Len Std": 144.1052,
+      "Flow Byts/s": 205.8342,
+      "Flow Pkts/s": 1.8846,
+      "Flow IAT Mean": 554727.25,
+      "Flow IAT Std": 913904.4375,
+      "Flow IAT Max": 3187433.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 0.99167,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.00833
+      },
+      "if_anomaly_score": 0.436805,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.182166
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 61574.0,
+      "Tot Fwd Pkts": 1.0,
+      "Tot Bwd Pkts": 1.0,
+      "TotLen Fwd Pkts": 40.0,
+      "TotLen Bwd Pkts": 118.0,
+      "Fwd Pkt Len Mean": 40.0,
+      "Bwd Pkt Len Mean": 118.0,
+      "Pkt Len Mean": 66.0,
+      "Pkt Len Std": 45.0333,
+      "Flow Byts/s": 2566.0181,
+      "Flow Pkts/s": 32.4812,
+      "Flow IAT Mean": 61574.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 61574.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.426481,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.19249
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 380080.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 21.0,
+      "TotLen Fwd Pkts": 1928.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 87.6364,
+      "Bwd Pkt Len Mean": 126.9048,
+      "Pkt Len Mean": 104.3864,
+      "Pkt Len Std": 205.4944,
+      "Flow Byts/s": 12084.2979,
+      "Flow Pkts/s": 113.1341,
+      "Flow IAT Mean": 9049.5234,
+      "Flow IAT Std": 25109.834,
+      "Flow IAT Max": 115809.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.523102,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.095869
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 374107.0,
+      "Tot Fwd Pkts": 24.0,
+      "Tot Bwd Pkts": 20.0,
+      "TotLen Fwd Pkts": 1960.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 81.6667,
+      "Bwd Pkt Len Mean": 133.25,
+      "Pkt Len Mean": 102.7778,
+      "Pkt Len Std": 203.7466,
+      "Flow Byts/s": 12362.7734,
+      "Flow Pkts/s": 117.6134,
+      "Flow IAT Mean": 8700.1631,
+      "Flow IAT Std": 16781.959,
+      "Flow IAT Max": 58984.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.526425,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.092546
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 106686384.0,
+      "Tot Fwd Pkts": 15.0,
+      "Tot Bwd Pkts": 3.0,
+      "TotLen Fwd Pkts": 2530.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 168.6667,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 133.1579,
+      "Pkt Len Std": 116.6692,
+      "Flow Byts/s": 23.7144,
+      "Flow Pkts/s": 0.1687,
+      "Flow IAT Mean": 6275670.0,
+      "Flow IAT Std": 13408935.0,
+      "Flow IAT Max": 53247672.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.33544,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.66456
+      },
+      "if_anomaly_score": 0.576759,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.042212
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 107422272.0,
+      "Tot Fwd Pkts": 15.0,
+      "Tot Bwd Pkts": 3.0,
+      "TotLen Fwd Pkts": 2530.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 168.6667,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 133.1579,
+      "Pkt Len Std": 116.6692,
+      "Flow Byts/s": 23.5519,
+      "Flow Pkts/s": 0.1676,
+      "Flow IAT Mean": 6318957.0,
+      "Flow IAT Std": 13462288.0,
+      "Flow IAT Max": 53247632.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.33544,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.66456
+      },
+      "if_anomaly_score": 0.576759,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.042212
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 31295.0,
+      "Tot Fwd Pkts": 5.0,
+      "Tot Bwd Pkts": 2.0,
+      "TotLen Fwd Pkts": 935.0,
+      "TotLen Bwd Pkts": 333.0,
+      "Fwd Pkt Len Mean": 187.0,
+      "Bwd Pkt Len Mean": 166.5,
+      "Pkt Len Mean": 158.5,
+      "Pkt Len Std": 334.693,
+      "Flow Byts/s": 40517.6562,
+      "Flow Pkts/s": 223.6779,
+      "Flow IAT Mean": 5215.8335,
+      "Flow IAT Std": 12385.6025,
+      "Flow IAT Max": 30495.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 1.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.448504,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.170467
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 13609.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 146.9616,
+      "Flow IAT Mean": 13609.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 13609.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.00181,
+        "BruteForce": 0.0,
+        "DDoS": 0.99819,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.489456,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.129515
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 360686.0,
+      "Tot Fwd Pkts": 24.0,
+      "Tot Bwd Pkts": 22.0,
+      "TotLen Fwd Pkts": 1928.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 80.3333,
+      "Bwd Pkt Len Mean": 121.1364,
+      "Pkt Len Mean": 97.7234,
+      "Pkt Len Std": 200.3478,
+      "Flow Byts/s": 12734.0674,
+      "Flow Pkts/s": 127.5348,
+      "Flow IAT Mean": 8015.2446,
+      "Flow IAT Std": 21350.8867,
+      "Flow IAT Max": 125180.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.524899,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.094072
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 117207176.0,
+      "Tot Fwd Pkts": 18.0,
+      "Tot Bwd Pkts": 27.0,
+      "TotLen Fwd Pkts": 992.0,
+      "TotLen Bwd Pkts": 20419.0,
+      "Fwd Pkt Len Mean": 55.1111,
+      "Bwd Pkt Len Mean": 756.2593,
+      "Pkt Len Mean": 465.4565,
+      "Pkt Len Std": 624.2678,
+      "Flow Byts/s": 182.6765,
+      "Flow Pkts/s": 0.3839,
+      "Flow IAT Mean": 2663799.5,
+      "Flow IAT Std": 12297145.0,
+      "Flow IAT Max": 58743484.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.447762,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.171209
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 108381808.0,
+      "Tot Fwd Pkts": 15.0,
+      "Tot Bwd Pkts": 3.0,
+      "TotLen Fwd Pkts": 2530.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 168.6667,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 133.1579,
+      "Pkt Len Std": 116.6692,
+      "Flow Byts/s": 23.3434,
+      "Flow Pkts/s": 0.1661,
+      "Flow IAT Mean": 6375400.5,
+      "Flow IAT Std": 13533521.0,
+      "Flow IAT Max": 53247656.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.33544,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.66456
+      },
+      "if_anomaly_score": 0.576759,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.042212
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 768.0,
+      "Tot Fwd Pkts": 3.0,
+      "Tot Bwd Pkts": 4.0,
+      "TotLen Fwd Pkts": 161.0,
+      "TotLen Bwd Pkts": 488.0,
+      "Fwd Pkt Len Mean": 53.6667,
+      "Bwd Pkt Len Mean": 122.0,
+      "Pkt Len Mean": 81.125,
+      "Pkt Len Std": 173.7876,
+      "Flow Byts/s": 845052.0625,
+      "Flow Pkts/s": 9114.583,
+      "Flow IAT Mean": 128.0,
+      "Flow IAT Std": 101.2936,
+      "Flow IAT Max": 293.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.412905,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.206066
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 115644432.0,
+      "Tot Fwd Pkts": 16.0,
+      "Tot Bwd Pkts": 14.0,
+      "TotLen Fwd Pkts": 456.0,
+      "TotLen Bwd Pkts": 971.0,
+      "Fwd Pkt Len Mean": 28.5,
+      "Bwd Pkt Len Mean": 69.3571,
+      "Pkt Len Mean": 46.0323,
+      "Pkt Len Std": 189.3136,
+      "Flow Byts/s": 12.3395,
+      "Flow Pkts/s": 0.2594,
+      "Flow IAT Mean": 3987739.0,
+      "Flow IAT Std": 4876701.5,
+      "Flow IAT Max": 10012732.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.424969,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.194002
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 5429.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 368.392,
+      "Flow IAT Mean": 5429.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 5429.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.00858,
+        "BruteForce": 1e-05,
+        "DDoS": 0.99141,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.490831,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.128139
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 107419592.0,
+      "Tot Fwd Pkts": 15.0,
+      "Tot Bwd Pkts": 3.0,
+      "TotLen Fwd Pkts": 2530.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 168.6667,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 133.1579,
+      "Pkt Len Std": 116.6692,
+      "Flow Byts/s": 23.5525,
+      "Flow Pkts/s": 0.1676,
+      "Flow IAT Mean": 6318799.5,
+      "Flow IAT Std": 13462055.0,
+      "Flow IAT Max": 53247472.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.33544,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.66456
+      },
+      "if_anomaly_score": 0.576759,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.042212
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 372008.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 22.0,
+      "TotLen Fwd Pkts": 1912.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 86.9091,
+      "Bwd Pkt Len Mean": 121.1364,
+      "Pkt Len Mean": 101.7111,
+      "Pkt Len Std": 203.7372,
+      "Flow Byts/s": 12303.499,
+      "Flow Pkts/s": 118.277,
+      "Flow IAT Mean": 8651.3486,
+      "Flow IAT Std": 21867.1934,
+      "Flow IAT Max": 110002.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.5228,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.096171
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 12585.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 158.9193,
+      "Flow IAT Mean": 12585.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 12585.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.00566,
+        "BruteForce": 0.0,
+        "DDoS": 0.99433,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.4879,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.13107
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 1977.0,
+      "Tot Fwd Pkts": 5.0,
+      "Tot Bwd Pkts": 2.0,
+      "TotLen Fwd Pkts": 935.0,
+      "TotLen Bwd Pkts": 313.0,
+      "Fwd Pkt Len Mean": 187.0,
+      "Bwd Pkt Len Mean": 156.5,
+      "Pkt Len Mean": 156.0,
+      "Pkt Len Std": 333.2751,
+      "Flow Byts/s": 631259.5,
+      "Flow Pkts/s": 3540.7183,
+      "Flow IAT Mean": 329.5,
+      "Flow IAT Std": 560.2916,
+      "Flow IAT Max": 1448.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 1.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.41013,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.20884
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 394301.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 20.0,
+      "TotLen Fwd Pkts": 1960.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 89.0909,
+      "Bwd Pkt Len Mean": 133.25,
+      "Pkt Len Mean": 107.5581,
+      "Pkt Len Std": 207.2753,
+      "Flow Byts/s": 11729.6182,
+      "Flow Pkts/s": 106.5176,
+      "Flow IAT Mean": 9617.0977,
+      "Flow IAT Std": 22852.1562,
+      "Flow IAT Max": 128545.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.521715,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.097256
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 16583.0,
+      "Tot Fwd Pkts": 5.0,
+      "Tot Bwd Pkts": 2.0,
+      "TotLen Fwd Pkts": 935.0,
+      "TotLen Bwd Pkts": 339.0,
+      "Fwd Pkt Len Mean": 187.0,
+      "Bwd Pkt Len Mean": 169.5,
+      "Pkt Len Mean": 159.25,
+      "Pkt Len Std": 335.1463,
+      "Flow Byts/s": 76825.6641,
+      "Flow Pkts/s": 422.119,
+      "Flow IAT Mean": 2763.8333,
+      "Flow IAT Std": 6383.5591,
+      "Flow IAT Max": 15788.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 1.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.406535,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.212436
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 326844.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 22.0,
+      "TotLen Fwd Pkts": 1912.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 86.9091,
+      "Bwd Pkt Len Mean": 121.1364,
+      "Pkt Len Mean": 101.7111,
+      "Pkt Len Std": 203.7372,
+      "Flow Byts/s": 14003.6221,
+      "Flow Pkts/s": 134.6208,
+      "Flow IAT Mean": 7601.0234,
+      "Flow IAT Std": 18497.1465,
+      "Flow IAT Max": 75807.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.526726,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.092245
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 109281464.0,
+      "Tot Fwd Pkts": 15.0,
+      "Tot Bwd Pkts": 3.0,
+      "TotLen Fwd Pkts": 2530.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 168.6667,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 133.1579,
+      "Pkt Len Std": 116.6692,
+      "Flow Byts/s": 23.1512,
+      "Flow Pkts/s": 0.1647,
+      "Flow IAT Mean": 6428321.5,
+      "Flow IAT Std": 13607926.0,
+      "Flow IAT Max": 53218648.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.3771,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.6229
+      },
+      "if_anomaly_score": 0.576759,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.042212
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 26084.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 76.6754,
+      "Flow IAT Mean": 26084.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 26084.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.00203,
+        "BruteForce": 0.0,
+        "DDoS": 0.99796,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.48197,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.137001
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 961.0,
+      "Tot Fwd Pkts": 1.0,
+      "Tot Bwd Pkts": 1.0,
+      "TotLen Fwd Pkts": 40.0,
+      "TotLen Bwd Pkts": 101.0,
+      "Fwd Pkt Len Mean": 40.0,
+      "Bwd Pkt Len Mean": 101.0,
+      "Pkt Len Mean": 60.3333,
+      "Pkt Len Std": 35.2184,
+      "Flow Byts/s": 146722.1719,
+      "Flow Pkts/s": 2081.1655,
+      "Flow IAT Mean": 961.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 961.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.385754,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.233216
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 5654.0,
+      "Tot Fwd Pkts": 3.0,
+      "Tot Bwd Pkts": 4.0,
+      "TotLen Fwd Pkts": 325.0,
+      "TotLen Bwd Pkts": 935.0,
+      "Fwd Pkt Len Mean": 108.3333,
+      "Bwd Pkt Len Mean": 233.75,
+      "Pkt Len Mean": 157.5,
+      "Pkt Len Std": 334.1086,
+      "Flow Byts/s": 222851.0781,
+      "Flow Pkts/s": 1238.0615,
+      "Flow IAT Mean": 942.3333,
+      "Flow IAT Std": 1998.931,
+      "Flow IAT Max": 5012.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 1.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 0.0,
+        "DDoS": 1.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.518018,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.100953
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 108061592.0,
+      "Tot Fwd Pkts": 15.0,
+      "Tot Bwd Pkts": 3.0,
+      "TotLen Fwd Pkts": 2530.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 168.6667,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 133.1579,
+      "Pkt Len Std": 116.6692,
+      "Flow Byts/s": 23.4126,
+      "Flow Pkts/s": 0.1666,
+      "Flow IAT Mean": 6356564.5,
+      "Flow IAT Std": 13509105.0,
+      "Flow IAT Max": 53247568.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.33544,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.66456
+      },
+      "if_anomaly_score": 0.576759,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.042212
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 87.0,
+      "Tot Fwd Pkts": 3.0,
+      "Tot Bwd Pkts": 1.0,
+      "TotLen Fwd Pkts": 77.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 25.6667,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 24.6,
+      "Pkt Len Std": 23.2766,
+      "Flow Byts/s": 885057.5,
+      "Flow Pkts/s": 45977.0117,
+      "Flow IAT Mean": 29.0,
+      "Flow IAT Std": 27.6225,
+      "Flow IAT Max": 55.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 1.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.580732,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.038239
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 12404.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 161.2383,
+      "Flow IAT Mean": 12404.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 12404.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.01678,
+        "BruteForce": 0.0,
+        "DDoS": 0.98322,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.4879,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.13107
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 107646232.0,
+      "Tot Fwd Pkts": 14.0,
+      "Tot Bwd Pkts": 3.0,
+      "TotLen Fwd Pkts": 2530.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 180.7143,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 140.5556,
+      "Pkt Len Std": 115.3752,
+      "Flow Byts/s": 23.5029,
+      "Flow Pkts/s": 0.1579,
+      "Flow IAT Mean": 6727889.5,
+      "Flow IAT Std": 13937516.0,
+      "Flow IAT Max": 53247332.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.35683,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.64317
+      },
+      "if_anomaly_score": 0.577971,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.040999
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 3042466.0,
+      "Tot Fwd Pkts": 3.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 0.986,
+      "Flow IAT Mean": 1521233.0,
+      "Flow IAT Std": 699644.0,
+      "Flow IAT Max": 2015956.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 0.98595,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.01405
+      },
+      "if_anomaly_score": 0.50728,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.11169
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 3039750.0,
+      "Tot Fwd Pkts": 3.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 0.9869,
+      "Flow IAT Mean": 1519875.0,
+      "Flow IAT Std": 701683.25,
+      "Flow IAT Max": 2016040.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 0.98595,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.01405
+      },
+      "if_anomaly_score": 0.50728,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.11169
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 385705.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 22.0,
+      "TotLen Fwd Pkts": 1912.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 86.9091,
+      "Bwd Pkt Len Mean": 121.1364,
+      "Pkt Len Mean": 101.7111,
+      "Pkt Len Std": 203.7372,
+      "Flow Byts/s": 11866.582,
+      "Flow Pkts/s": 114.0768,
+      "Flow IAT Mean": 8969.8838,
+      "Flow IAT Std": 31625.9668,
+      "Flow IAT Max": 198691.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.523482,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.095488
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 742.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 2695.4177,
+      "Flow IAT Mean": 742.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 742.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.26991,
+        "BruteForce": 0.00149,
+        "DDoS": 0.7286,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.493922,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.125049
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 107710104.0,
+      "Tot Fwd Pkts": 15.0,
+      "Tot Bwd Pkts": 3.0,
+      "TotLen Fwd Pkts": 2530.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 168.6667,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 133.1579,
+      "Pkt Len Std": 116.6692,
+      "Flow Byts/s": 23.489,
+      "Flow Pkts/s": 0.1671,
+      "Flow IAT Mean": 6335888.5,
+      "Flow IAT Std": 13483339.0,
+      "Flow IAT Max": 53247640.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.33544,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.66456
+      },
+      "if_anomaly_score": 0.576759,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.042212
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 5919.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 337.8949,
+      "Flow IAT Mean": 5919.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 5919.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.02992,
+        "BruteForce": 1e-05,
+        "DDoS": 0.97006,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.494021,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.12495
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 1520.0,
+      "Tot Fwd Pkts": 5.0,
+      "Tot Bwd Pkts": 2.0,
+      "TotLen Fwd Pkts": 935.0,
+      "TotLen Bwd Pkts": 266.0,
+      "Fwd Pkt Len Mean": 187.0,
+      "Bwd Pkt Len Mean": 133.0,
+      "Pkt Len Mean": 150.125,
+      "Pkt Len Std": 330.515,
+      "Flow Byts/s": 790131.5625,
+      "Flow Pkts/s": 4605.2632,
+      "Flow IAT Mean": 253.3333,
+      "Flow IAT Std": 297.4792,
+      "Flow IAT Max": 735.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 1.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.404175,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.214796
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 16058.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 124.5485,
+      "Flow IAT Mean": 16058.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 16058.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.01023,
+        "BruteForce": 0.0,
+        "DDoS": 0.98977,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.487616,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.131354
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 930.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 2150.5376,
+      "Flow IAT Mean": 930.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 930.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.46742,
+        "BruteForce": 0.00886,
+        "DDoS": 0.52372,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.494887,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.124084
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 108080176.0,
+      "Tot Fwd Pkts": 15.0,
+      "Tot Bwd Pkts": 3.0,
+      "TotLen Fwd Pkts": 2530.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 168.6667,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 133.1579,
+      "Pkt Len Std": 116.6692,
+      "Flow Byts/s": 23.4085,
+      "Flow Pkts/s": 0.1665,
+      "Flow IAT Mean": 6357657.5,
+      "Flow IAT Std": 13506250.0,
+      "Flow IAT Max": 53241772.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.33544,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.66456
+      },
+      "if_anomaly_score": 0.576759,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.042212
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 111491.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 2.0,
+      "TotLen Fwd Pkts": 72.0,
+      "TotLen Bwd Pkts": 286.0,
+      "Fwd Pkt Len Mean": 36.0,
+      "Bwd Pkt Len Mean": 143.0,
+      "Pkt Len Mean": 78.8,
+      "Pkt Len Std": 58.6063,
+      "Flow Byts/s": 3211.0215,
+      "Flow Pkts/s": 35.8773,
+      "Flow IAT Mean": 37163.668,
+      "Flow IAT Std": 44610.7617,
+      "Flow IAT Max": 86759.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.413107,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.205863
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 3027725.0,
+      "Tot Fwd Pkts": 3.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 0.9908,
+      "Flow IAT Mean": 1513862.5,
+      "Flow IAT Std": 710176.3125,
+      "Flow IAT Max": 2016033.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 0.98595,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.01405
+      },
+      "if_anomaly_score": 0.50728,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.11169
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 425251.0,
+      "Tot Fwd Pkts": 21.0,
+      "Tot Bwd Pkts": 22.0,
+      "TotLen Fwd Pkts": 1912.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 91.0476,
+      "Bwd Pkt Len Mean": 121.1364,
+      "Pkt Len Mean": 104.0227,
+      "Pkt Len Std": 205.4948,
+      "Flow Byts/s": 10763.0557,
+      "Flow Pkts/s": 101.1168,
+      "Flow IAT Mean": 10125.0234,
+      "Flow IAT Std": 24261.793,
+      "Flow IAT Max": 92390.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.518808,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.100162
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 3073441.0,
+      "Tot Fwd Pkts": 3.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 0.9761,
+      "Flow IAT Mean": 1536720.5,
+      "Flow IAT Std": 723621.25,
+      "Flow IAT Max": 2048398.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 0.98595,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.01405
+      },
+      "if_anomaly_score": 0.506825,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.112146
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 368322.0,
+      "Tot Fwd Pkts": 26.0,
+      "Tot Bwd Pkts": 22.0,
+      "TotLen Fwd Pkts": 1912.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 73.5385,
+      "Bwd Pkt Len Mean": 121.1364,
+      "Pkt Len Mean": 93.4082,
+      "Pkt Len Std": 197.0825,
+      "Flow Byts/s": 12426.627,
+      "Flow Pkts/s": 130.3208,
+      "Flow IAT Mean": 7836.6382,
+      "Flow IAT Std": 15176.1367,
+      "Flow IAT Max": 51650.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.529122,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.089849
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 17326.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 115.4334,
+      "Flow IAT Mean": 17326.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 17326.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.01334,
+        "BruteForce": 0.0,
+        "DDoS": 0.98666,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.489008,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.129963
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 2610.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 766.2835,
+      "Flow IAT Mean": 2610.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 2610.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.06488,
+        "BruteForce": 0.00029,
+        "DDoS": 0.93483,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.493508,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.125463
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 2203.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 907.8529,
+      "Flow IAT Mean": 2203.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 2203.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.31182,
+        "BruteForce": 0.00029,
+        "DDoS": 0.68789,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.492036,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.126934
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 6932.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 288.517,
+      "Flow IAT Mean": 6932.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 6932.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.00544,
+        "BruteForce": 0.0,
+        "DDoS": 0.99455,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.490848,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.128123
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 7266.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 275.2546,
+      "Flow IAT Mean": 7266.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 7266.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.00834,
+        "BruteForce": 0.0,
+        "DDoS": 0.99165,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.49041,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.12856
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 7805.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 256.246,
+      "Flow IAT Mean": 7805.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 7805.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.00868,
+        "BruteForce": 0.0,
+        "DDoS": 0.99132,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.488984,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.129987
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 19103524.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 0.1047,
+      "Flow IAT Mean": 19103524.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 19103524.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.13139,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.86861
+      },
+      "if_anomaly_score": 0.49669,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.12228
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 1407.0,
+      "Tot Fwd Pkts": 5.0,
+      "Tot Bwd Pkts": 2.0,
+      "TotLen Fwd Pkts": 935.0,
+      "TotLen Bwd Pkts": 316.0,
+      "Fwd Pkt Len Mean": 187.0,
+      "Bwd Pkt Len Mean": 158.0,
+      "Pkt Len Mean": 156.375,
+      "Pkt Len Std": 333.4786,
+      "Flow Byts/s": 889125.8125,
+      "Flow Pkts/s": 4975.1245,
+      "Flow IAT Mean": 234.5,
+      "Flow IAT Std": 325.2683,
+      "Flow IAT Max": 850.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 1.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.376713,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.242258
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 355217.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 22.0,
+      "TotLen Fwd Pkts": 1912.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 86.9091,
+      "Bwd Pkt Len Mean": 121.1364,
+      "Pkt Len Mean": 101.7111,
+      "Pkt Len Std": 203.7372,
+      "Flow Byts/s": 12885.0811,
+      "Flow Pkts/s": 123.8679,
+      "Flow IAT Mean": 8260.8604,
+      "Flow IAT Std": 18478.5332,
+      "Flow IAT Max": 75290.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.524833,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.094137
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 456357.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 20.0,
+      "TotLen Fwd Pkts": 1912.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 86.9091,
+      "Bwd Pkt Len Mean": 133.25,
+      "Pkt Len Mean": 106.4419,
+      "Pkt Len Std": 207.2919,
+      "Flow Byts/s": 10029.4287,
+      "Flow Pkts/s": 92.0332,
+      "Flow IAT Mean": 11130.6582,
+      "Flow IAT Std": 37214.5391,
+      "Flow IAT Max": 227892.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.01944,
+        "BruteForce": 0.98056,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.521653,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.097318
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 356788.0,
+      "Tot Fwd Pkts": 24.0,
+      "Tot Bwd Pkts": 22.0,
+      "TotLen Fwd Pkts": 1960.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 81.6667,
+      "Bwd Pkt Len Mean": 121.1364,
+      "Pkt Len Mean": 98.4043,
+      "Pkt Len Std": 200.3684,
+      "Flow Byts/s": 12962.8799,
+      "Flow Pkts/s": 128.9281,
+      "Flow IAT Mean": 7928.6221,
+      "Flow IAT Std": 17358.3828,
+      "Flow IAT Max": 79966.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.526413,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.092557
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 383860.0,
+      "Tot Fwd Pkts": 9.0,
+      "Tot Bwd Pkts": 7.0,
+      "TotLen Fwd Pkts": 553.0,
+      "TotLen Bwd Pkts": 3773.0,
+      "Fwd Pkt Len Mean": 61.4444,
+      "Bwd Pkt Len Mean": 539.0,
+      "Pkt Len Mean": 254.4706,
+      "Pkt Len Std": 474.713,
+      "Flow Byts/s": 11269.7334,
+      "Flow Pkts/s": 41.6819,
+      "Flow IAT Mean": 25590.666,
+      "Flow IAT Std": 78510.125,
+      "Flow IAT Max": 307908.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.445158,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.173812
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 369510.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 22.0,
+      "TotLen Fwd Pkts": 1912.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 86.9091,
+      "Bwd Pkt Len Mean": 121.1364,
+      "Pkt Len Mean": 101.7111,
+      "Pkt Len Std": 203.7372,
+      "Flow Byts/s": 12386.6738,
+      "Flow Pkts/s": 119.0766,
+      "Flow IAT Mean": 8593.2559,
+      "Flow IAT Std": 19439.459,
+      "Flow IAT Max": 84068.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.524196,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.094775
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 167941.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 1.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 17.8634,
+      "Flow IAT Mean": 83970.5,
+      "Flow IAT Std": 118723.9375,
+      "Flow IAT Max": 167921.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 0.99676,
+        "BruteForce": 0.0,
+        "DDoS": 8e-05,
+        "DoS": 0.00315
+      },
+      "if_anomaly_score": 0.438224,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.180747
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 380907.0,
+      "Tot Fwd Pkts": 24.0,
+      "Tot Bwd Pkts": 20.0,
+      "TotLen Fwd Pkts": 1928.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 80.3333,
+      "Bwd Pkt Len Mean": 133.25,
+      "Pkt Len Mean": 102.0667,
+      "Pkt Len Std": 203.741,
+      "Flow Byts/s": 12058.0615,
+      "Flow Pkts/s": 115.5138,
+      "Flow IAT Mean": 8858.3027,
+      "Flow IAT Std": 22235.1152,
+      "Flow IAT Max": 128865.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.524599,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.094371
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 365819.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 22.0,
+      "TotLen Fwd Pkts": 1928.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 87.6364,
+      "Bwd Pkt Len Mean": 121.1364,
+      "Pkt Len Mean": 102.0667,
+      "Pkt Len Std": 203.741,
+      "Flow Byts/s": 12555.3896,
+      "Flow Pkts/s": 120.2781,
+      "Flow IAT Mean": 8507.4189,
+      "Flow IAT Std": 19897.875,
+      "Flow IAT Max": 103165.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.522341,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.09663
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 106347216.0,
+      "Tot Fwd Pkts": 14.0,
+      "Tot Bwd Pkts": 3.0,
+      "TotLen Fwd Pkts": 2530.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 180.7143,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 140.5556,
+      "Pkt Len Std": 115.3752,
+      "Flow Byts/s": 23.79,
+      "Flow Pkts/s": 0.1599,
+      "Flow IAT Mean": 6646701.0,
+      "Flow IAT Std": 13833814.0,
+      "Flow IAT Max": 53248464.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.34516,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.65484
+      },
+      "if_anomaly_score": 0.577802,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.041168
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 108286080.0,
+      "Tot Fwd Pkts": 15.0,
+      "Tot Bwd Pkts": 3.0,
+      "TotLen Fwd Pkts": 2530.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 168.6667,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 133.1579,
+      "Pkt Len Std": 116.6692,
+      "Flow Byts/s": 23.364,
+      "Flow Pkts/s": 0.1662,
+      "Flow IAT Mean": 6369769.5,
+      "Flow IAT Std": 13526577.0,
+      "Flow IAT Max": 53247560.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.3396,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.6604
+      },
+      "if_anomaly_score": 0.576759,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.042212
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 28187.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 70.9547,
+      "Flow IAT Mean": 28187.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 28187.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.00197,
+        "BruteForce": 0.0,
+        "DDoS": 0.99803,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.48041,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.138561
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 23063.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 86.719,
+      "Flow IAT Mean": 23063.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 23063.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.00443,
+        "BruteForce": 0.0,
+        "DDoS": 0.99557,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.485702,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.133268
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 106662376.0,
+      "Tot Fwd Pkts": 15.0,
+      "Tot Bwd Pkts": 3.0,
+      "TotLen Fwd Pkts": 2530.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 168.6667,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 133.1579,
+      "Pkt Len Std": 116.6692,
+      "Flow Byts/s": 23.7197,
+      "Flow Pkts/s": 0.1688,
+      "Flow IAT Mean": 6274257.5,
+      "Flow IAT Std": 13403876.0,
+      "Flow IAT Max": 53256644.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.3396,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.6604
+      },
+      "if_anomaly_score": 0.576759,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.042212
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 99999384.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 2.0,
+      "TotLen Fwd Pkts": 16.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 8.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 4.8,
+      "Pkt Len Std": 4.3818,
+      "Flow Byts/s": 0.16,
+      "Flow Pkts/s": 0.04,
+      "Flow IAT Mean": 33333128.0,
+      "Flow IAT Std": 57734668.0,
+      "Flow IAT Max": 99999376.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 1.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Unknown anomaly",
+      "verdict_class": "Unknown anomaly",
+      "stage": "Stage 2: Isolation Forest",
+      "is_attack": true,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 0.98472,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.01528
+      },
+      "if_anomaly_score": 0.647428,
+      "if_threshold": 0.618971,
+      "threshold_margin": 0.028457
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 383201.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 20.0,
+      "TotLen Fwd Pkts": 1912.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 86.9091,
+      "Bwd Pkt Len Mean": 133.25,
+      "Pkt Len Mean": 106.4419,
+      "Pkt Len Std": 207.2919,
+      "Flow Byts/s": 11944.123,
+      "Flow Pkts/s": 109.6031,
+      "Flow IAT Mean": 9346.3662,
+      "Flow IAT Std": 23326.7598,
+      "Flow IAT Max": 126182.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.523156,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.095814
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 371717.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 22.0,
+      "TotLen Fwd Pkts": 1960.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 89.0909,
+      "Bwd Pkt Len Mean": 121.1364,
+      "Pkt Len Mean": 102.7778,
+      "Pkt Len Std": 203.7466,
+      "Flow Byts/s": 12442.2607,
+      "Flow Pkts/s": 118.3696,
+      "Flow IAT Mean": 8644.5811,
+      "Flow IAT Std": 20181.832,
+      "Flow IAT Max": 84621.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.522924,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.096046
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 5003050.0,
+      "Tot Fwd Pkts": 4.0,
+      "Tot Bwd Pkts": 4.0,
+      "TotLen Fwd Pkts": 494.0,
+      "TotLen Bwd Pkts": 662.0,
+      "Fwd Pkt Len Mean": 123.5,
+      "Bwd Pkt Len Mean": 165.5,
+      "Pkt Len Mean": 128.4444,
+      "Pkt Len Std": 258.3114,
+      "Flow Byts/s": 231.0591,
+      "Flow Pkts/s": 1.599,
+      "Flow IAT Mean": 714721.4375,
+      "Flow IAT Std": 1890127.25,
+      "Flow IAT Max": 5001127.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 1.0
+      },
+      "if_anomaly_score": 0.430721,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.18825
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 329639.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 22.0,
+      "TotLen Fwd Pkts": 1912.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 86.9091,
+      "Bwd Pkt Len Mean": 121.1364,
+      "Pkt Len Mean": 101.7111,
+      "Pkt Len Std": 203.7372,
+      "Flow Byts/s": 13884.8857,
+      "Flow Pkts/s": 133.4794,
+      "Flow IAT Mean": 7666.0234,
+      "Flow IAT Std": 15394.915,
+      "Flow IAT Max": 52524.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.528683,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.090288
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 105017112.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 2.0,
+      "TotLen Fwd Pkts": 16.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 8.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 4.8,
+      "Pkt Len Std": 4.3818,
+      "Flow Byts/s": 0.1524,
+      "Flow Pkts/s": 0.0381,
+      "Flow IAT Mean": 35005704.0,
+      "Flow IAT Std": 60631652.0,
+      "Flow IAT Max": 105017104.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 1.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Unknown anomaly",
+      "verdict_class": "Unknown anomaly",
+      "stage": "Stage 2: Isolation Forest",
+      "is_attack": true,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 0.98295,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.01705
+      },
+      "if_anomaly_score": 0.648214,
+      "if_threshold": 0.618971,
+      "threshold_margin": 0.029244
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 387049.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 20.0,
+      "TotLen Fwd Pkts": 1928.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 87.6364,
+      "Bwd Pkt Len Mean": 133.25,
+      "Pkt Len Mean": 106.814,
+      "Pkt Len Std": 207.287,
+      "Flow Byts/s": 11866.7148,
+      "Flow Pkts/s": 108.5134,
+      "Flow IAT Mean": 9440.2197,
+      "Flow IAT Std": 23932.8809,
+      "Flow IAT Max": 140209.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.521468,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.097502
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 322933.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 22.0,
+      "TotLen Fwd Pkts": 1912.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 86.9091,
+      "Bwd Pkt Len Mean": 121.1364,
+      "Pkt Len Mean": 101.7111,
+      "Pkt Len Std": 203.7372,
+      "Flow Byts/s": 14173.2188,
+      "Flow Pkts/s": 136.2512,
+      "Flow IAT Mean": 7510.0698,
+      "Flow IAT Std": 14253.1094,
+      "Flow IAT Max": 56215.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.529742,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.089228
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 117278856.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 2.0,
+      "TotLen Fwd Pkts": 16.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 8.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 4.8,
+      "Pkt Len Std": 4.3818,
+      "Flow Byts/s": 0.1364,
+      "Flow Pkts/s": 0.0341,
+      "Flow IAT Mean": 39092952.0,
+      "Flow IAT Std": 67710976.0,
+      "Flow IAT Max": 117278856.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 1.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Unknown anomaly",
+      "verdict_class": "Unknown anomaly",
+      "stage": "Stage 2: Isolation Forest",
+      "is_attack": true,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 0.9875,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0125
+      },
+      "if_anomaly_score": 0.650344,
+      "if_threshold": 0.618971,
+      "threshold_margin": 0.031373
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 11864477.0,
+      "Tot Fwd Pkts": 4.0,
+      "Tot Bwd Pkts": 4.0,
+      "TotLen Fwd Pkts": 463.0,
+      "TotLen Bwd Pkts": 972.0,
+      "Fwd Pkt Len Mean": 115.75,
+      "Bwd Pkt Len Mean": 243.0,
+      "Pkt Len Mean": 159.4444,
+      "Pkt Len Std": 341.0187,
+      "Flow Byts/s": 120.9493,
+      "Flow Pkts/s": 0.6743,
+      "Flow IAT Mean": 1694925.25,
+      "Flow IAT Std": 2938926.5,
+      "Flow IAT Max": 6841340.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 1.0
+      },
+      "if_anomaly_score": 0.445261,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.17371
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 19020.0,
+      "Tot Fwd Pkts": 5.0,
+      "Tot Bwd Pkts": 2.0,
+      "TotLen Fwd Pkts": 935.0,
+      "TotLen Bwd Pkts": 299.0,
+      "Fwd Pkt Len Mean": 187.0,
+      "Bwd Pkt Len Mean": 149.5,
+      "Pkt Len Mean": 154.25,
+      "Pkt Len Std": 332.3684,
+      "Flow Byts/s": 64879.0742,
+      "Flow Pkts/s": 368.0337,
+      "Flow IAT Mean": 3170.0,
+      "Flow IAT Std": 7366.3491,
+      "Flow IAT Max": 18201.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 1.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.416262,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.202709
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 229651.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 2.0,
+      "TotLen Fwd Pkts": 80.0,
+      "TotLen Bwd Pkts": 240.0,
+      "Fwd Pkt Len Mean": 40.0,
+      "Bwd Pkt Len Mean": 120.0,
+      "Pkt Len Mean": 72.0,
+      "Pkt Len Std": 43.8178,
+      "Flow Byts/s": 1393.4187,
+      "Flow Pkts/s": 17.4177,
+      "Flow IAT Mean": 76550.3359,
+      "Flow IAT Std": 66358.3438,
+      "Flow IAT Max": 117754.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.421016,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.197954
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 296.0,
+      "Tot Fwd Pkts": 1.0,
+      "Tot Bwd Pkts": 1.0,
+      "TotLen Fwd Pkts": 35.0,
+      "TotLen Bwd Pkts": 51.0,
+      "Fwd Pkt Len Mean": 35.0,
+      "Bwd Pkt Len Mean": 51.0,
+      "Pkt Len Mean": 40.3333,
+      "Pkt Len Std": 9.2376,
+      "Flow Byts/s": 290540.5312,
+      "Flow Pkts/s": 6756.7568,
+      "Flow IAT Mean": 296.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 296.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.416504,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.202467
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 5003719.0,
+      "Tot Fwd Pkts": 4.0,
+      "Tot Bwd Pkts": 4.0,
+      "TotLen Fwd Pkts": 363.0,
+      "TotLen Bwd Pkts": 972.0,
+      "Fwd Pkt Len Mean": 90.75,
+      "Bwd Pkt Len Mean": 243.0,
+      "Pkt Len Mean": 148.3333,
+      "Pkt Len Std": 331.385,
+      "Flow Byts/s": 266.8015,
+      "Flow Pkts/s": 1.5988,
+      "Flow IAT Mean": 714817.0,
+      "Flow IAT Std": 1890284.875,
+      "Flow IAT Max": 5001580.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 1.0
+      },
+      "if_anomaly_score": 0.4228,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.196171
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 17378.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 115.088,
+      "Flow IAT Mean": 17378.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 17378.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.01002,
+        "BruteForce": 0.0,
+        "DDoS": 0.98997,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.489008,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.129963
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 31286.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 63.9264,
+      "Flow IAT Mean": 31286.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 31286.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.01552,
+        "BruteForce": 0.0,
+        "DDoS": 0.98447,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.481903,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.137067
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 390312.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 20.0,
+      "TotLen Fwd Pkts": 1928.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 87.6364,
+      "Bwd Pkt Len Mean": 133.25,
+      "Pkt Len Mean": 106.814,
+      "Pkt Len Std": 207.287,
+      "Flow Byts/s": 11767.5088,
+      "Flow Pkts/s": 107.6062,
+      "Flow IAT Mean": 9519.8047,
+      "Flow IAT Std": 30026.8965,
+      "Flow IAT Max": 180965.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.524427,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.094544
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 5300.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 377.3585,
+      "Flow IAT Mean": 5300.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 5300.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.0083,
+        "BruteForce": 1e-05,
+        "DDoS": 0.99169,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.491798,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.127172
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 355677.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 22.0,
+      "TotLen Fwd Pkts": 1944.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 88.3636,
+      "Bwd Pkt Len Mean": 121.1364,
+      "Pkt Len Mean": 102.4222,
+      "Pkt Len Std": 203.7441,
+      "Flow Byts/s": 12958.3867,
+      "Flow Pkts/s": 123.7077,
+      "Flow IAT Mean": 8271.5586,
+      "Flow IAT Std": 20799.1699,
+      "Flow IAT Max": 119685.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.522159,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.096812
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 410561.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 22.0,
+      "TotLen Fwd Pkts": 1944.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 88.3636,
+      "Bwd Pkt Len Mean": 121.1364,
+      "Pkt Len Mean": 102.4222,
+      "Pkt Len Std": 203.7441,
+      "Flow Byts/s": 11226.1025,
+      "Flow Pkts/s": 107.1704,
+      "Flow IAT Mean": 9547.9307,
+      "Flow IAT Std": 24926.9004,
+      "Flow IAT Max": 126914.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.522974,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.095997
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 5451.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 366.9052,
+      "Flow IAT Mean": 5451.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 5451.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.00858,
+        "BruteForce": 1e-05,
+        "DDoS": 0.99141,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.490831,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.128139
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 6937.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 288.3091,
+      "Flow IAT Mean": 6937.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 6937.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.00544,
+        "BruteForce": 0.0,
+        "DDoS": 0.99455,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.490848,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.128123
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 283129.0,
+      "Tot Fwd Pkts": 5.0,
+      "Tot Bwd Pkts": 3.0,
+      "TotLen Fwd Pkts": 418.0,
+      "TotLen Bwd Pkts": 662.0,
+      "Fwd Pkt Len Mean": 83.6,
+      "Bwd Pkt Len Mean": 220.6667,
+      "Pkt Len Mean": 120.0,
+      "Pkt Len Std": 245.8068,
+      "Flow Byts/s": 3814.5156,
+      "Flow Pkts/s": 28.2557,
+      "Flow IAT Mean": 40447.0,
+      "Flow IAT Std": 106188.5547,
+      "Flow IAT Max": 281259.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.00018,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.99982
+      },
+      "if_anomaly_score": 0.431278,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.187693
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 332121.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 22.0,
+      "TotLen Fwd Pkts": 1928.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 87.6364,
+      "Bwd Pkt Len Mean": 121.1364,
+      "Pkt Len Mean": 102.0667,
+      "Pkt Len Std": 203.741,
+      "Flow Byts/s": 13829.2969,
+      "Flow Pkts/s": 132.4818,
+      "Flow IAT Mean": 7723.7441,
+      "Flow IAT Std": 18376.248,
+      "Flow IAT Max": 94286.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.525323,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.093647
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 107357608.0,
+      "Tot Fwd Pkts": 15.0,
+      "Tot Bwd Pkts": 3.0,
+      "TotLen Fwd Pkts": 2530.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 168.6667,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 133.1579,
+      "Pkt Len Std": 116.6692,
+      "Flow Byts/s": 23.5661,
+      "Flow Pkts/s": 0.1677,
+      "Flow IAT Mean": 6315153.5,
+      "Flow IAT Std": 13456343.0,
+      "Flow IAT Max": 53247396.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.33544,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.66456
+      },
+      "if_anomaly_score": 0.576759,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.042212
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 9389.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 213.0152,
+      "Flow IAT Mean": 9389.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 9389.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.00523,
+        "BruteForce": 0.0,
+        "DDoS": 0.99477,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.488273,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.130698
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 1109.0,
+      "Tot Fwd Pkts": 5.0,
+      "Tot Bwd Pkts": 2.0,
+      "TotLen Fwd Pkts": 935.0,
+      "TotLen Bwd Pkts": 261.0,
+      "Fwd Pkt Len Mean": 187.0,
+      "Bwd Pkt Len Mean": 130.5,
+      "Pkt Len Mean": 149.5,
+      "Pkt Len Std": 330.2692,
+      "Flow Byts/s": 1078449.0,
+      "Flow Pkts/s": 6311.9927,
+      "Flow IAT Mean": 184.8333,
+      "Flow IAT Std": 191.9327,
+      "Flow IAT Max": 459.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 1.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.417951,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.20102
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 1210.0,
+      "Tot Fwd Pkts": 1.0,
+      "Tot Bwd Pkts": 1.0,
+      "TotLen Fwd Pkts": 36.0,
+      "TotLen Bwd Pkts": 97.0,
+      "Fwd Pkt Len Mean": 36.0,
+      "Bwd Pkt Len Mean": 97.0,
+      "Pkt Len Mean": 56.3333,
+      "Pkt Len Std": 35.2184,
+      "Flow Byts/s": 109917.3516,
+      "Flow Pkts/s": 1652.8926,
+      "Flow IAT Mean": 1210.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 1210.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.387583,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.231388
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 224640.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 22.0,
+      "TotLen Fwd Pkts": 1928.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 87.6364,
+      "Bwd Pkt Len Mean": 121.1364,
+      "Pkt Len Mean": 102.0667,
+      "Pkt Len Std": 203.741,
+      "Flow Byts/s": 20446.0469,
+      "Flow Pkts/s": 195.8689,
+      "Flow IAT Mean": 5224.186,
+      "Flow IAT Std": 11021.2861,
+      "Flow IAT Max": 40904.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.530779,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.088191
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 52518.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 2.0,
+      "TotLen Fwd Pkts": 98.0,
+      "TotLen Bwd Pkts": 220.0,
+      "Fwd Pkt Len Mean": 49.0,
+      "Bwd Pkt Len Mean": 110.0,
+      "Pkt Len Mean": 73.4,
+      "Pkt Len Std": 33.4111,
+      "Flow Byts/s": 6055.0669,
+      "Flow Pkts/s": 76.1644,
+      "Flow IAT Mean": 17506.0,
+      "Flow IAT Std": 16083.9443,
+      "Flow IAT Max": 31632.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.405521,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.213449
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 1400998.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 1.4276,
+      "Flow IAT Mean": 1400998.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 1400998.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.00777,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.99223
+      },
+      "if_anomaly_score": 0.496098,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.122872
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 366.0,
+      "Tot Fwd Pkts": 1.0,
+      "Tot Bwd Pkts": 1.0,
+      "TotLen Fwd Pkts": 54.0,
+      "TotLen Bwd Pkts": 70.0,
+      "Fwd Pkt Len Mean": 54.0,
+      "Bwd Pkt Len Mean": 70.0,
+      "Pkt Len Mean": 59.3333,
+      "Pkt Len Std": 9.2376,
+      "Flow Byts/s": 338797.8125,
+      "Flow Pkts/s": 5464.481,
+      "Flow IAT Mean": 366.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 366.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.4156,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.203371
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 66206008.0,
+      "Tot Fwd Pkts": 14.0,
+      "Tot Bwd Pkts": 2.0,
+      "TotLen Fwd Pkts": 2308.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 164.8571,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 135.7647,
+      "Pkt Len Std": 116.1139,
+      "Flow Byts/s": 34.8609,
+      "Flow Pkts/s": 0.2417,
+      "Flow IAT Mean": 4413733.5,
+      "Flow IAT Std": 6750728.5,
+      "Flow IAT Max": 22914504.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.48002,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.51998
+      },
+      "if_anomaly_score": 0.5633,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.055671
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 48848.0,
+      "Tot Fwd Pkts": 5.0,
+      "Tot Bwd Pkts": 2.0,
+      "TotLen Fwd Pkts": 935.0,
+      "TotLen Bwd Pkts": 284.0,
+      "Fwd Pkt Len Mean": 187.0,
+      "Bwd Pkt Len Mean": 142.0,
+      "Pkt Len Mean": 152.375,
+      "Pkt Len Std": 331.4763,
+      "Flow Byts/s": 24954.9629,
+      "Flow Pkts/s": 143.3017,
+      "Flow IAT Mean": 8141.3335,
+      "Flow IAT Std": 19668.6562,
+      "Flow IAT Max": 48289.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 1.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.476272,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.142698
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 7041.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 284.0506,
+      "Flow IAT Mean": 7041.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 7041.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.00998,
+        "BruteForce": 0.0,
+        "DDoS": 0.99002,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.491383,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.127587
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 336997.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 22.0,
+      "TotLen Fwd Pkts": 1912.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 86.9091,
+      "Bwd Pkt Len Mean": 121.1364,
+      "Pkt Len Mean": 101.7111,
+      "Pkt Len Std": 203.7372,
+      "Flow Byts/s": 13581.7236,
+      "Flow Pkts/s": 130.565,
+      "Flow IAT Mean": 7837.1396,
+      "Flow IAT Std": 18059.8281,
+      "Flow IAT Max": 78821.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.526726,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.092245
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 393490.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 22.0,
+      "TotLen Fwd Pkts": 1912.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 86.9091,
+      "Bwd Pkt Len Mean": 121.1364,
+      "Pkt Len Mean": 101.7111,
+      "Pkt Len Std": 203.7372,
+      "Flow Byts/s": 11631.8076,
+      "Flow Pkts/s": 111.8199,
+      "Flow IAT Mean": 9150.9307,
+      "Flow IAT Std": 23715.9219,
+      "Flow IAT Max": 119968.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.520599,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.098372
+    }
+  },
+  {
+    "ground_truth": "DoS",
+    "features": {
+      "Flow Duration": 108381800.0,
+      "Tot Fwd Pkts": 15.0,
+      "Tot Bwd Pkts": 3.0,
+      "TotLen Fwd Pkts": 2530.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 168.6667,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 133.1579,
+      "Pkt Len Std": 116.6692,
+      "Flow Byts/s": 23.3434,
+      "Flow Pkts/s": 0.1661,
+      "Flow IAT Mean": 6375400.0,
+      "Flow IAT Std": 13533523.0,
+      "Flow IAT Max": 53247636.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DoS",
+      "verdict_class": "DoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DoS",
+      "rf_probabilities": {
+        "Benign": 0.33544,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.66456
+      },
+      "if_anomaly_score": 0.576759,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.042212
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 5221001.0,
+      "Tot Fwd Pkts": 3.0,
+      "Tot Bwd Pkts": 1.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 0.7661,
+      "Flow IAT Mean": 1740333.625,
+      "Flow IAT Std": 3004204.75,
+      "Flow IAT Max": 5209284.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.477769,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.141201
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 2929.0,
+      "Tot Fwd Pkts": 5.0,
+      "Tot Bwd Pkts": 2.0,
+      "TotLen Fwd Pkts": 935.0,
+      "TotLen Bwd Pkts": 266.0,
+      "Fwd Pkt Len Mean": 187.0,
+      "Bwd Pkt Len Mean": 133.0,
+      "Pkt Len Mean": 150.125,
+      "Pkt Len Std": 330.515,
+      "Flow Byts/s": 410037.5625,
+      "Flow Pkts/s": 2389.894,
+      "Flow IAT Mean": 488.1667,
+      "Flow IAT Std": 920.6714,
+      "Flow IAT Max": 2350.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 1.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.451466,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.167505
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 125208.0,
+      "Tot Fwd Pkts": 5.0,
+      "Tot Bwd Pkts": 1.0,
+      "TotLen Fwd Pkts": 14.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 2.8,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 2.0,
+      "Pkt Len Std": 3.4157,
+      "Flow Byts/s": 111.8139,
+      "Flow Pkts/s": 47.9203,
+      "Flow IAT Mean": 25041.5996,
+      "Flow IAT Std": 34589.707,
+      "Flow IAT Max": 69923.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.594729,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.024241
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 3140.0,
+      "Tot Fwd Pkts": 5.0,
+      "Tot Bwd Pkts": 2.0,
+      "TotLen Fwd Pkts": 935.0,
+      "TotLen Bwd Pkts": 299.0,
+      "Fwd Pkt Len Mean": 187.0,
+      "Bwd Pkt Len Mean": 149.5,
+      "Pkt Len Mean": 154.25,
+      "Pkt Len Std": 332.3684,
+      "Flow Byts/s": 392993.625,
+      "Flow Pkts/s": 2229.2993,
+      "Flow IAT Mean": 523.3333,
+      "Flow IAT Std": 1008.9828,
+      "Flow IAT Max": 2566.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 1.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.437225,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.181746
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 743.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 2691.79,
+      "Flow IAT Mean": 743.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 743.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.26505,
+        "BruteForce": 0.00149,
+        "DDoS": 0.73346,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.494319,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.124652
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 4370.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 457.6659,
+      "Flow IAT Mean": 4370.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 4370.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.02406,
+        "BruteForce": 1e-05,
+        "DDoS": 0.97592,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.492882,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.126088
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 41996.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 47.6236,
+      "Flow IAT Mean": 41996.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 41996.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 0.92123,
+        "BruteForce": 0.0,
+        "DDoS": 0.04718,
+        "DoS": 0.03159
+      },
+      "if_anomaly_score": 0.484482,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.134489
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 395972.0,
+      "Tot Fwd Pkts": 24.0,
+      "Tot Bwd Pkts": 20.0,
+      "TotLen Fwd Pkts": 1912.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 79.6667,
+      "Bwd Pkt Len Mean": 133.25,
+      "Pkt Len Mean": 101.7111,
+      "Pkt Len Std": 203.7372,
+      "Flow Byts/s": 11558.8984,
+      "Flow Pkts/s": 111.119,
+      "Flow IAT Mean": 9208.6514,
+      "Flow IAT Std": 19754.5996,
+      "Flow IAT Max": 89130.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.525094,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.093877
+    }
+  },
+  {
+    "ground_truth": "BruteForce",
+    "features": {
+      "Flow Duration": 408491.0,
+      "Tot Fwd Pkts": 22.0,
+      "Tot Bwd Pkts": 22.0,
+      "TotLen Fwd Pkts": 1928.0,
+      "TotLen Bwd Pkts": 2665.0,
+      "Fwd Pkt Len Mean": 87.6364,
+      "Bwd Pkt Len Mean": 121.1364,
+      "Pkt Len Mean": 102.0667,
+      "Pkt Len Std": 203.741,
+      "Flow Byts/s": 11243.8213,
+      "Flow Pkts/s": 107.7135,
+      "Flow IAT Mean": 9499.791,
+      "Flow IAT Std": 26311.1797,
+      "Flow IAT Max": 145692.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Known: BruteForce",
+      "verdict_class": "BruteForce",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "BruteForce",
+      "rf_probabilities": {
+        "Benign": 0.0,
+        "BruteForce": 1.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.522734,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.096237
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 578.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 3460.2075,
+      "Flow IAT Mean": 578.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 578.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.27133,
+        "BruteForce": 0.00065,
+        "DDoS": 0.72802,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.49202,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.126951
+    }
+  },
+  {
+    "ground_truth": "DDoS",
+    "features": {
+      "Flow Duration": 739.0,
+      "Tot Fwd Pkts": 2.0,
+      "Tot Bwd Pkts": 0.0,
+      "TotLen Fwd Pkts": 0.0,
+      "TotLen Bwd Pkts": 0.0,
+      "Fwd Pkt Len Mean": 0.0,
+      "Bwd Pkt Len Mean": 0.0,
+      "Pkt Len Mean": 0.0,
+      "Pkt Len Std": 0.0,
+      "Flow Byts/s": 0.0,
+      "Flow Pkts/s": 2706.3599,
+      "Flow IAT Mean": 739.0,
+      "Flow IAT Std": 0.0,
+      "Flow IAT Max": 739.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 0.0,
+      "ACK Flag Cnt": 1.0
+    },
+    "cascade_preview": {
+      "alert": "Known: DDoS",
+      "verdict_class": "DDoS",
+      "stage": "Stage 1: Random Forest",
+      "is_attack": true,
+      "rf_prediction": "DDoS",
+      "rf_probabilities": {
+        "Benign": 0.29518,
+        "BruteForce": 0.00149,
+        "DDoS": 0.70333,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.493922,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.125049
+    }
+  },
+  {
+    "ground_truth": "Benign",
+    "features": {
+      "Flow Duration": 2091.0,
+      "Tot Fwd Pkts": 5.0,
+      "Tot Bwd Pkts": 2.0,
+      "TotLen Fwd Pkts": 935.0,
+      "TotLen Bwd Pkts": 339.0,
+      "Fwd Pkt Len Mean": 187.0,
+      "Bwd Pkt Len Mean": 169.5,
+      "Pkt Len Mean": 159.25,
+      "Pkt Len Std": 335.1463,
+      "Flow Byts/s": 609277.875,
+      "Flow Pkts/s": 3347.6804,
+      "Flow IAT Mean": 348.5,
+      "Flow IAT Std": 400.2523,
+      "Flow IAT Max": 895.0,
+      "FIN Flag Cnt": 0.0,
+      "SYN Flag Cnt": 0.0,
+      "RST Flag Cnt": 1.0,
+      "ACK Flag Cnt": 0.0
+    },
+    "cascade_preview": {
+      "alert": "Benign",
+      "verdict_class": "Benign",
+      "stage": "Stage 2: Cleared Benign",
+      "is_attack": false,
+      "rf_prediction": "Benign",
+      "rf_probabilities": {
+        "Benign": 1.0,
+        "BruteForce": 0.0,
+        "DDoS": 0.0,
+        "DoS": 0.0
+      },
+      "if_anomaly_score": 0.429128,
+      "if_threshold": 0.618971,
+      "threshold_margin": -0.189842
+    }
+  }
+]

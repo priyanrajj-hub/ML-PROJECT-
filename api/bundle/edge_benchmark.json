@@ -1,0 +1,149 @@
+{
+  "host_info": {
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "machine": "x86_64",
+    "cpu_count": 24,
+    "is_raspberry_pi": false,
+    "temperature_source": "unavailable (non-Pi host without thermal sysfs)"
+  },
+  "benchmark_config": {
+    "duration_sec": 10.0,
+    "recommended_pi_soak_sec": 3600,
+    "windows_processed": 88,
+    "window_size_seconds": 5
+  },
+  "latency_ms": {
+    "p50": 14.896,
+    "p95": 27.774,
+    "p99": 33.725,
+    "mean": 16.845,
+    "max": 47.73
+  },
+  "resources": {
+    "avg_system_cpu_pct": 2.46,
+    "peak_rss_memory_mb": 188.4,
+    "avg_rss_memory_mb": 188.4,
+    "temp_min_c": null,
+    "temp_max_c": null
+  },
+  "raspberry_pi_4_reference_budget": {
+    "target_window_budget_ms": 5000.0,
+    "ram_total_mb": 4096,
+    "thermal_throttle_c": 80.0,
+    "note": "Measured on host; run `python ml/benchmark_pi.py --duration 3600` directly on Raspberry Pi 4 for 60-min vcgencmd thermal soak."
+  },
+  "timeline": [
+    {
+      "elapsed_sec": 0.2,
+      "latency_ms": 14.568,
+      "process_cpu_pct": 95.7,
+      "system_cpu_pct": 17.0,
+      "rss_memory_mb": 188.39,
+      "temp_c": null
+    },
+    {
+      "elapsed_sec": 3.7,
+      "latency_ms": 14.618,
+      "process_cpu_pct": 1.1,
+      "system_cpu_pct": 0.2,
+      "rss_memory_mb": 188.39,
+      "temp_c": null
+    },
+    {
+      "elapsed_sec": 4.2,
+      "latency_ms": 15.432,
+      "process_cpu_pct": 5.3,
+      "system_cpu_pct": 0.4,
+      "rss_memory_mb": 188.39,
+      "temp_c": null
+    },
+    {
+      "elapsed_sec": 4.7,
+      "latency_ms": 17.119,
+      "process_cpu_pct": 32.3,
+      "system_cpu_pct": 1.7,
+      "rss_memory_mb": 188.39,
+      "temp_c": null
+    },
+    {
+      "elapsed_sec": 5.3,
+      "latency_ms": 13.909,
+      "process_cpu_pct": 35.5,
+      "system_cpu_pct": 1.9,
+      "rss_memory_mb": 188.39,
+      "temp_c": null
+    },
+    {
+      "elapsed_sec": 5.8,
+      "latency_ms": 13.223,
+      "process_cpu_pct": 32.0,
+      "system_cpu_pct": 1.7,
+      "rss_memory_mb": 188.39,
+      "temp_c": null
+    },
+    {
+      "elapsed_sec": 6.3,
+      "latency_ms": 29.672,
+      "process_cpu_pct": 26.1,
+      "system_cpu_pct": 1.4,
+      "rss_memory_mb": 188.39,
+      "temp_c": null
+    },
+    {
+      "elapsed_sec": 6.8,
+      "latency_ms": 13.526,
+      "process_cpu_pct": 27.4,
+      "system_cpu_pct": 1.5,
+      "rss_memory_mb": 188.4,
+      "temp_c": null
+    },
+    {
+      "elapsed_sec": 7.4,
+      "latency_ms": 14.568,
+      "process_cpu_pct": 15.3,
+      "system_cpu_pct": 1.1,
+      "rss_memory_mb": 188.4,
+      "temp_c": null
+    },
+    {
+      "elapsed_sec": 7.9,
+      "latency_ms": 23.4,
+      "process_cpu_pct": 15.6,
+      "system_cpu_pct": 1.1,
+      "rss_memory_mb": 188.4,
+      "temp_c": null
+    },
+    {
+      "elapsed_sec": 8.4,
+      "latency_ms": 12.043,
+      "process_cpu_pct": 29.6,
+      "system_cpu_pct": 2.1,
+      "rss_memory_mb": 188.4,
+      "temp_c": null
+    },
+    {
+      "elapsed_sec": 8.9,
+      "latency_ms": 12.689,
+      "process_cpu_pct": 13.9,
+      "system_cpu_pct": 1.2,
+      "rss_memory_mb": 188.4,
+      "temp_c": null
+    },
+    {
+      "elapsed_sec": 9.4,
+      "latency_ms": 14.415,
+      "process_cpu_pct": 28.5,
+      "system_cpu_pct": 2.0,
+      "rss_memory_mb": 188.4,
+      "temp_c": null
+    },
+    {
+      "elapsed_sec": 9.9,
+      "latency_ms": 28.856,
+      "process_cpu_pct": 20.9,
+      "system_cpu_pct": 1.2,
+      "rss_memory_mb": 188.4,
+      "temp_c": null
+    }
+  ]
+}

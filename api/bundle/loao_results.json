@@ -1,0 +1,114 @@
+{
+  "target_fpr": 0.01,
+  "window_seconds": 5,
+  "windows_per_hour": 720,
+  "rule_baseline_thresholds": {
+    "Flow Pkts/s": 81892.9375,
+    "Flow Byts/s": 1301088.0,
+    "SYN Flag Cnt": 1.0
+  },
+  "experiments": [
+    {
+      "held_out_attack": "DoS",
+      "held_out_test_samples": 11328,
+      "benign_test_samples": 23956,
+      "if_threshold": 0.618971,
+      "detectors": [
+        {
+          "detector": "RF Alone",
+          "novel_attack_recall": 0.0,
+          "benign_fpr": 0.00772,
+          "false_alarms_per_hour": 5.56
+        },
+        {
+          "detector": "Isolation Forest Alone",
+          "novel_attack_recall": 0.2045,
+          "benign_fpr": 0.00948,
+          "false_alarms_per_hour": 6.82
+        },
+        {
+          "detector": "Cascade (RF + IF)",
+          "novel_attack_recall": 0.2045,
+          "benign_fpr": 0.01699,
+          "false_alarms_per_hour": 12.23,
+          "caught_as_unknown_anomaly": 2317,
+          "caught_as_known_proxy": 0
+        },
+        {
+          "detector": "Threshold-Rule Baseline",
+          "novel_attack_recall": 0.0107,
+          "benign_fpr": 0.0066,
+          "false_alarms_per_hour": 4.75
+        }
+      ]
+    },
+    {
+      "held_out_attack": "DDoS",
+      "held_out_test_samples": 7348,
+      "benign_test_samples": 23956,
+      "if_threshold": 0.618971,
+      "detectors": [
+        {
+          "detector": "RF Alone",
+          "novel_attack_recall": 0.0073,
+          "benign_fpr": 0.0043,
+          "false_alarms_per_hour": 3.1
+        },
+        {
+          "detector": "Isolation Forest Alone",
+          "novel_attack_recall": 0.0004,
+          "benign_fpr": 0.00948,
+          "false_alarms_per_hour": 6.82
+        },
+        {
+          "detector": "Cascade (RF + IF)",
+          "novel_attack_recall": 0.0078,
+          "benign_fpr": 0.01357,
+          "false_alarms_per_hour": 9.77,
+          "caught_as_unknown_anomaly": 3,
+          "caught_as_known_proxy": 54
+        },
+        {
+          "detector": "Threshold-Rule Baseline",
+          "novel_attack_recall": 0.0012,
+          "benign_fpr": 0.0066,
+          "false_alarms_per_hour": 4.75
+        }
+      ]
+    },
+    {
+      "held_out_attack": "BruteForce",
+      "held_out_test_samples": 2370,
+      "benign_test_samples": 23956,
+      "if_threshold": 0.618971,
+      "detectors": [
+        {
+          "detector": "RF Alone",
+          "novel_attack_recall": 0.0,
+          "benign_fpr": 0.00697,
+          "false_alarms_per_hour": 5.02
+        },
+        {
+          "detector": "Isolation Forest Alone",
+          "novel_attack_recall": 0.0,
+          "benign_fpr": 0.00948,
+          "false_alarms_per_hour": 6.82
+        },
+        {
+          "detector": "Cascade (RF + IF)",
+          "novel_attack_recall": 0.0,
+          "benign_fpr": 0.01645,
+          "false_alarms_per_hour": 11.84,
+          "caught_as_unknown_anomaly": 0,
+          "caught_as_known_proxy": 0
+        },
+        {
+          "detector": "Threshold-Rule Baseline",
+          "novel_attack_recall": 0.0,
+          "benign_fpr": 0.0066,
+          "false_alarms_per_hour": 4.75
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "feature_names": [
+    "Flow Duration",
+    "Tot Fwd Pkts",
+    "Tot Bwd Pkts",
+    "TotLen Fwd Pkts",
+    "TotLen Bwd Pkts",
+    "Fwd Pkt Len Mean",
+    "Bwd Pkt Len Mean",
+    "Pkt Len Mean",
+    "Pkt Len Std",
+    "Flow Byts/s",
+    "Flow Pkts/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Flow IAT Max",
+    "FIN Flag Cnt",
+    "SYN Flag Cnt",
+    "RST Flag Cnt",
+    "ACK Flag Cnt"
+  ],
+  "features": [
+    {
+      "index": 1,
+      "name": "Flow Duration",
+      "category": "Duration & Rates",
+      "description": "Total duration of the flow/window",
+      "unit": "us"
+    },
+    {
+      "index": 2,
+      "name": "Tot Fwd Pkts",
+      "category": "Volume & Counts",
+      "description": "Total forward packets sent from source",
+      "unit": "pkts"
+    },
+    {
+      "index": 3,
+      "name": "Tot Bwd Pkts",
+      "category": "Volume & Counts",
+      "description": "Total backward packets received by source",
+      "unit": "pkts"
+    },
+    {
+      "index": 4,
+      "name": "TotLen Fwd Pkts",
+      "category": "Volume & Counts",
+      "description": "Total payload/packet bytes in forward direction",
+      "unit": "bytes"
+    },
+    {
+      "index": 5,
+      "name": "TotLen Bwd Pkts",
+      "category": "Volume & Counts",
+      "description": "Total payload/packet bytes in backward direction",
+      "unit": "bytes"
+    },
+    {
+      "index": 6,
+      "name": "Fwd Pkt Len Mean",
+      "category": "Packet Sizes",
+      "description": "Mean size of forward packets",
+      "unit": "bytes"
+    },
+    {
+      "index": 7,
+      "name": "Bwd Pkt Len Mean",
+      "category": "Packet Sizes",
+      "description": "Mean size of backward packets",
+      "unit": "bytes"
+    },
+    {
+      "index": 8,
+      "name": "Pkt Len Mean",
+      "category": "Packet Sizes",
+      "description": "Overall mean packet size across flow",
+      "unit": "bytes"
+    },
+    {
+      "index": 9,
+      "name": "Pkt Len Std",
+      "category": "Packet Sizes",
+      "description": "Standard deviation of packet size",
+      "unit": "bytes"
+    },
+    {
+      "index": 10,
+      "name": "Flow Byts/s",
+      "category": "Duration & Rates",
+      "description": "Flow throughput in bytes per second",
+      "unit": "B/s"
+    },
+    {
+      "index": 11,
+      "name": "Flow Pkts/s",
+      "category": "Duration & Rates",
+      "description": "Flow packet rate per second",
+      "unit": "pkts/s"
+    },
+    {
+      "index": 12,
+      "name": "Flow IAT Mean",
+      "category": "Inter-Arrival Time",
+      "description": "Mean inter-arrival time between packets",
+      "unit": "us"
+    },
+    {
+      "index": 13,
+      "name": "Flow IAT Std",
+      "category": "Inter-Arrival Time",
+      "description": "Standard deviation of inter-arrival time",
+      "unit": "us"
+    },
+    {
+      "index": 14,
+      "name": "Flow IAT Max",
+      "category": "Inter-Arrival Time",
+      "description": "Maximum inter-arrival time between packets",
+      "unit": "us"
+    },
+    {
+      "index": 15,
+      "name": "FIN Flag Cnt",
+      "category": "TCP Flags",
+      "description": "Count of packets with FIN flag set",
+      "unit": "count"
+    },
+    {
+      "index": 16,
+      "name": "SYN Flag Cnt",
+      "category": "TCP Flags",
+      "description": "Count of packets with SYN flag set",
+      "unit": "count"
+    },
+    {
+      "index": 17,
+      "name": "RST Flag Cnt",
+      "category": "TCP Flags",
+      "description": "Count of packets with RST flag set",
+      "unit": "count"
+    },
+    {
+      "index": 18,
+      "name": "ACK Flag Cnt",
+      "category": "TCP Flags",
+      "description": "Count of packets with ACK flag set",
+      "unit": "count"
+    }
+  ],
+  "excluded_columns": [
+    "Flow ID",
+    "Src IP",
+    "Dst IP",
+    "Src Port",
+    "Dst Port",
+    "Protocol",
+    "Timestamp"
+  ]
+}

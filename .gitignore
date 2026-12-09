@@ -1,0 +1,15 @@
+# Python
+ml/.venv/
+__pycache__/
+*.py[cod]
+
+# Raw large CSE-CIC-IDS2018 CSVs and model binaries (regenerate via scripts)
+ml/data/*.csv
+ml/outputs/*.joblib
+ml/outputs/loao_models/
+ml/outputs/video_build/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+.DS_Store

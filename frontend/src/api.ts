@@ -1,0 +1,66 @@
+import type {
+  EdgeBenchmarkResults,
+  FeatureDocsPayload,
+  InferenceResult,
+  LoaoResults,
+  ReplayEvent,
+  TimeSplitResults,
+} from './types';
+
+async function fetchJson<T>(url: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(url, init);
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`HTTP ${res.status}: ${text}`);
+  }
+  return res.json() as Promise<T>;
+}
+
+export const api = {
+  health: () => fetchJson<{ status: string; model_loaded: boolean; feature_count: number; if_threshold: number }>('/api/health'),
+  overview: () => fetchJson<Record<string, any>>('/api/overview'),
+  timeSplit: () => fetchJson<TimeSplitResults>('/api/metrics/time-split'),
+  loao: () => fetchJson<LoaoResults>('/api/metrics/loao'),
+  benchmark: () => fetchJson<EdgeBenchmarkResults>('/api/metrics/benchmark'),
+  features: () => fetchJson<FeatureDocsPayload>('/api/features'),
+  samples: () =>
+    fetchJson<{
+      presets: Record<string, { ground_truth: string; features: Record<string, number> }>;
+      total_samples: number;
+      fpr_curve: Record<string, number>;
+    }>('/api/samples'),
+  replayNext: (scenario: string, target_fpr?: number) =>
+    fetchJson<ReplayEvent>('/api/replay/next', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ scenario, target_fpr }),
+    }),
+  predict: (features: Record<string, number>, model_mode = 'full', target_fpr?: number) =>
+    fetchJson<InferenceResult>('/api/predict', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ features, model_mode, target_fpr }),
+    }),
+  runLiveBenchmark: (iterations = 300) =>
+    fetchJson<{
+      iterations: number;
+      elapsed_sec: number;
+      throughput_windows_per_sec: number;
+      latency_ms: { p50: number; p95: number; p99: number; mean: number; max: number };
+      system_cpu_pct: number;
+      process_rss_mb: number;
+      temperature: { celsius: number | null; source: string };
+      timeline?: {
+        elapsed_sec: number;
+        latency_ms: number;
+        process_cpu_pct: number;
+        system_cpu_pct: number;
+        rss_memory_mb: number;
+        temp_c: number | null;
+      }[];
+    }>('/api/benchmark/run', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ iterations }),
+    }),
+};

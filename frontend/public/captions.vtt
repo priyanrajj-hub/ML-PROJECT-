@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.096 --> 00:00:03.604
+Modern home and campus networks carry encrypted traffic
+
+00:00:03.654 --> 00:00:07.498
+across dozens of devices Cloud intrusion detection adds
+
+00:00:07.548 --> 00:00:14.085
+latency and exposes private payloads Meet rpi4-ids-gw a
+
+00:00:14.135 --> 00:00:18.508
+local-first two-stage machine learning gateway running directly on
+
+00:00:18.558 --> 00:00:20.112
+a Raspberry Pi 4
+
+00:00:20.464 --> 00:00:24.080
+Stage one captures live bridge traffic into five-second
+
+00:00:24.130 --> 00:00:28.094
+windows per source IP It extracts eighteen statistical
+
+00:00:28.144 --> 00:00:32.265
+features packet rates byte ratios inter-arrival timing and
+
+00:00:32.315 --> 00:00:36.748
+TCP flags while completely stripping payloads IP addresses
+
+00:00:36.798 --> 00:00:39.122
+ports and timestamps for privacy
+
+00:00:39.516 --> 00:00:46.029
+To eliminate temporal leakage CSE-CIC-IDS2018 is split strictly
+
+00:00:46.079 --> 00:00:49.851
+chronologically into earlier training benign validation and later
+
+00:00:49.901 --> 00:00:53.132
+test traffic Stage one runs a balanced Random
+
+00:00:53.182 --> 00:00:56.293
+Forest of one hundred twenty trees detecting known
+
+00:00:56.343 --> 00:00:59.610
+DoS DDoS and Brute Force attacks with eighty-nine
+
+00:00:59.660 --> 00:01:01.767
+point five percent macro F1
+
+00:01:02.156 --> 00:01:06.469
+Supervised models alone miss unseen attacks Whenever Stage
+
+00:01:06.519 --> 00:01:09.835
+one predicts Benign Stage two scores the flow
+
+00:01:09.885 --> 00:01:13.092
+with an Isolation Forest fitted exclusively on normal
+
+00:01:13.142 --> 00:01:16.433
+training traffic Calibrated to a one percent false-alarm
+
+00:01:16.483 --> 00:01:19.967
+threshold on benign validation it flags unseen DoS
+
+00:01:20.017 --> 00:01:22.316
+bursts as Unknown anomaly
+
+00:01:22.706 --> 00:01:25.421
+Each five-second window is scored in under fifteen
+
+00:01:25.471 --> 00:01:28.365
+milliseconds over three hundred times faster than the
+
+00:01:28.415 --> 00:01:31.791
+real-time budget using under one hundred ninety megabytes
+
+00:01:31.841 --> 00:01:35.793
+of memory Explore the live gateway LOAO benchmarks
+
+00:01:35.843 --> 00:01:37.397
+and sandbox right here
