@@ -1,6 +1,7 @@
 export interface PerClassMetric {
   precision: number;
   recall: number;
+  fnr?: number;
   f1: number;
   support: number;
 }
@@ -44,12 +45,39 @@ export interface TimeSplitResults {
   };
   classes: string[];
   accuracy: number;
+  balanced_accuracy?: number;
+  balanced_accuracy_ci95?: [number, number];
+  mcc?: number;
   macro_f1: number;
+  macro_f1_ci95?: [number, number];
   weighted_f1: number;
   per_class: Record<string, PerClassMetric>;
   confusion_matrix: {
     labels: string[];
     matrix: number[][];
+  };
+  supervised_baselines?: {
+    model: string;
+    macro_f1: number;
+    balanced_accuracy: number;
+    mcc: number;
+    accuracy: number;
+  }[];
+  threshold_sensitivity?: {
+    target_fpr: number;
+    threshold: number;
+    benign_fpr: number;
+    attack_recall: number;
+    false_alarms_per_hour: number;
+  }[];
+  model_footprint?: {
+    joblib_size_mb: number;
+    rf_estimators: number;
+    rf_max_depth: number;
+    rf_total_nodes: number;
+    if_estimators: number;
+    if_max_samples: number;
+    if_total_nodes: number;
   };
   cascade_summary: {
     attack_recall: number;
@@ -164,6 +192,7 @@ export interface InferenceResult {
 
 export interface ReplayEvent {
   window_id: string;
+  source_mode?: string;
   timestamp: string;
   display_src_ip: string;
   ground_truth: string;
@@ -171,6 +200,81 @@ export interface ReplayEvent {
   model_mode: string;
   features: Record<string, number>;
   inference: InferenceResult;
+}
+
+export interface PsiFeatureRow {
+  feature: string;
+  psi: number;
+  status: 'stable' | 'moderate_drift' | 'ood' | string;
+  train_median?: number;
+  target_median?: number;
+  train_p95?: number;
+  target_p95?: number;
+}
+
+export interface PsiReport {
+  sample_count: number;
+  max_psi: number;
+  mean_psi: number;
+  ood_features: string[];
+  per_feature: PsiFeatureRow[];
+}
+
+export interface DriftResponse {
+  schema_version?: string;
+  reference_split?: string;
+  chronological_test_psi?: PsiReport;
+  live_psi_drift?: PsiReport | null;
+  live_sample_count?: number;
+}
+
+export interface GatewayHeartbeatInfo {
+  gateway_id: string;
+  connected: boolean;
+  heartbeat_age_sec: number;
+  uptime_sec: number;
+  capture_active: boolean;
+  inference_engine: string;
+  feature_schema_version?: string;
+  cpu_pct: number | null;
+  rss_memory_mb: number | null;
+  temp_c: number | null;
+  temp_source?: string;
+  capture_stats?: Record<string, number>;
+  buffered_events?: number;
+  last_seen_utc?: string;
+}
+
+export interface GatewayIngestItem {
+  event_id: string;
+  gateway_id: string;
+  source_mode: string;
+  feature_schema_version: string;
+  timestamp: string;
+  src_ip: string;
+  dst_ip: string;
+  src_port: number;
+  dst_port: number;
+  protocol: string;
+  packet_count: number;
+  fwd_packets?: number;
+  bwd_packets?: number;
+  severity: string;
+  capture_extract_ms: number;
+  e2e_latency_ms: number;
+  features: Record<string, number>;
+  inference: InferenceResult;
+}
+
+export interface GatewayStatusResponse {
+  gateway_connected: boolean;
+  gateways: GatewayHeartbeatInfo[];
+  total_live_events: number;
+  total_live_attacks: number;
+  recent_events: GatewayIngestItem[];
+  live_psi_drift: PsiReport | null;
+  source_mode?: string;
+  gateway_auth_configured?: boolean;
 }
 
 export interface AiAskResponse {

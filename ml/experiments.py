@@ -14,19 +14,25 @@ from typing import Dict, List
 
 import joblib
 import numpy as np
+from sklearn.ensemble import HistGradientBoostingClassifier, IsolationForest
 from sklearn.metrics import (
     accuracy_score,
     average_precision_score,
+    balanced_accuracy_score,
     classification_report,
     confusion_matrix,
     f1_score,
+    matthews_corrcoef,
     precision_recall_curve,
     roc_auc_score,
     roc_curve,
 )
+from sklearn.neighbors import LocalOutlierFactor
 from sklearn.preprocessing import label_binarize
+from sklearn.svm import OneClassSVM
 
 from cascade import CascadeIDS, SplitData, ThresholdRuleBaseline, chronological_split
+from drift import compute_psi_report, compute_reference_profile
 from feature_config import ATTACK_CLASSES, CANONICAL_CLASSES, export_feature_docs
 from loader import load_dataset
 
@@ -39,6 +45,17 @@ def _downsample_curve(x: np.ndarray, y: np.ndarray, max_points: int = 80) -> Lis
     else:
         idxs = np.unique(np.linspace(0, len(x) - 1, max_points, dtype=int))
     return [{"x": round(float(x[i]), 5), "y": round(float(y[i]), 5)} for i in idxs]
+
+
+def _bootstrap_ci(y_true: np.ndarray, y_pred: np.ndarray, present_classes: List[str], metric_fn, n_boot: int = 80) -> List[float]:
+    rng = np.random.default_rng(42)
+    n = len(y_true)
+    vals = []
+    for _ in range(n_boot):
+        idx = rng.integers(0, n, size=n)
+        vals.append(float(metric_fn(y_true[idx], y_pred[idx])))
+    lo, hi = np.percentile(vals, [2.5, 97.5])
+    return [round(float(lo), 4), round(float(hi), 4)]
 
 
 def evaluate_time_split(split: SplitData, feature_names: List[str], target_fpr: float) -> tuple[CascadeIDS, dict]:
@@ -62,26 +79,67 @@ def evaluate_time_split(split: SplitData, feature_names: List[str], target_fpr: 
 
     per_class = {}
     for cls in present_classes:
+        rec = float(report[cls]["recall"])
         per_class[cls] = {
             "precision": round(float(report[cls]["precision"]), 4),
-            "recall": round(float(report[cls]["recall"]), 4),
+            "recall": round(rec, 4),
+            "fnr": round(max(0.0, 1.0 - rec), 4),
             "f1": round(float(report[cls]["f1-score"]), 4),
             "support": int(report[cls]["support"]),
         }
 
     macro_f1 = float(f1_score(split.y_test, rf_preds, labels=present_classes, average="macro", zero_division=0))
     weighted_f1 = float(f1_score(split.y_test, rf_preds, labels=present_classes, average="weighted", zero_division=0))
+    balanced_acc = float(balanced_accuracy_score(split.y_test, rf_preds))
+    mcc = float(matthews_corrcoef(split.y_test, rf_preds))
     accuracy = float(accuracy_score(split.y_test, rf_preds))
+
+    macro_f1_ci = _bootstrap_ci(
+        split.y_test,
+        rf_preds,
+        present_classes,
+        lambda yt, yp: f1_score(yt, yp, labels=present_classes, average="macro", zero_division=0),
+    )
+    bal_acc_ci = _bootstrap_ci(
+        split.y_test,
+        rf_preds,
+        present_classes,
+        lambda yt, yp: balanced_accuracy_score(yt, yp),
+    )
+
+    # Strong supervised GBDT baseline (HistGradientBoosting) on the identical chronological split
+    gbdt = HistGradientBoostingClassifier(max_iter=120, max_depth=10, class_weight="balanced", random_state=42)
+    gbdt.fit(split.X_train, split.y_train)
+    gbdt_preds = gbdt.predict(split.X_test)
+    gbdt_macro_f1 = float(f1_score(split.y_test, gbdt_preds, labels=present_classes, average="macro", zero_division=0))
+    gbdt_mcc = float(matthews_corrcoef(split.y_test, gbdt_preds))
+    gbdt_bal_acc = float(balanced_accuracy_score(split.y_test, gbdt_preds))
 
     cm = confusion_matrix(split.y_test, rf_preds, labels=present_classes).tolist()
 
-    # Cascade binary attack vs benign metrics
+    # Cascade binary attack vs benign metrics & operating-point threshold sensitivity sweep
     y_test_attack = split.y_test != "Benign"
     benign_mask = ~y_test_attack
     cascade_fpr = float(np.mean(is_attack_cascade[benign_mask])) if np.any(benign_mask) else 0.0
     cascade_attack_recall = float(np.mean(is_attack_cascade[y_test_attack])) if np.any(y_test_attack) else 0.0
     unknown_flagged_on_benign = int(np.sum((out["alerts"] == "Unknown anomaly") & benign_mask))
     unknown_flagged_on_attack = int(np.sum((out["alerts"] == "Unknown anomaly") & y_test_attack))
+
+    all_if_scores = model.anomaly_scores(split.X_test)
+    threshold_sensitivity = []
+    for fpr_str, thr_val in sorted(model.fpr_threshold_curve.items(), key=lambda kv: float(kv[0])):
+        cas_hit = (rf_preds != "Benign") | (all_if_scores > thr_val)
+        b_fpr = float(np.mean(cas_hit[benign_mask])) if np.any(benign_mask) else 0.0
+        a_rec = float(np.mean(cas_hit[y_test_attack])) if np.any(y_test_attack) else 0.0
+        threshold_sensitivity.append(
+            {
+                "target_fpr": float(fpr_str),
+                "threshold": round(float(thr_val), 6),
+                "benign_fpr": round(b_fpr, 5),
+                "attack_recall": round(a_rec, 4),
+                "false_alarms_per_hour": round(b_fpr * WINDOWS_PER_HOUR, 2),
+            }
+        )
 
     # ROC and PR curves per class (One-vs-Rest using RF probabilities)
     rf_classes = list(model.rf.classes_)
@@ -124,10 +182,31 @@ def evaluate_time_split(split: SplitData, feature_names: List[str], target_fpr: 
         "if_calibration": model.benign_val_score_stats,
         "classes": present_classes,
         "accuracy": round(accuracy, 4),
+        "balanced_accuracy": round(balanced_acc, 4),
+        "balanced_accuracy_ci95": bal_acc_ci,
+        "mcc": round(mcc, 4),
         "macro_f1": round(macro_f1, 4),
+        "macro_f1_ci95": macro_f1_ci,
         "weighted_f1": round(weighted_f1, 4),
         "per_class": per_class,
         "confusion_matrix": {"labels": present_classes, "matrix": cm},
+        "supervised_baselines": [
+            {
+                "model": "Random Forest (Stage 1)",
+                "macro_f1": round(macro_f1, 4),
+                "balanced_accuracy": round(balanced_acc, 4),
+                "mcc": round(mcc, 4),
+                "accuracy": round(accuracy, 4),
+            },
+            {
+                "model": "HistGradientBoosting (GBDT)",
+                "macro_f1": round(gbdt_macro_f1, 4),
+                "balanced_accuracy": round(gbdt_bal_acc, 4),
+                "mcc": round(gbdt_mcc, 4),
+                "accuracy": round(float(accuracy_score(split.y_test, gbdt_preds)), 4),
+            },
+        ],
+        "threshold_sensitivity": threshold_sensitivity,
         "cascade_summary": {
             "attack_recall": round(cascade_attack_recall, 4),
             "benign_fpr": round(cascade_fpr, 5),
@@ -169,6 +248,23 @@ def evaluate_loao(
 
     rule_baseline = ThresholdRuleBaseline(feature_names=feature_names, per_rule_percentile=99.65)
     rule_baseline.fit(X_benign_train)
+
+    # Fit additional novelty-detection baselines strictly on Benign Train & calibrate on Benign Val
+    ref_cascade = CascadeIDS(feature_names=feature_names, target_fpr=target_fpr)
+    ref_cascade.fit(split.X_train[benign_train_mask], split.y_train[benign_train_mask], split.X_benign_val)
+    rng = np.random.default_rng(42)
+    sub_idx = rng.choice(len(X_benign_train), size=min(6000, len(X_benign_train)), replace=False)
+    X_b_sub_scaled = ref_cascade._transform_for_if(X_benign_train[sub_idx], fit=False)
+    X_val_scaled = ref_cascade._transform_for_if(split.X_benign_val, fit=False)
+    X_benign_test_scaled = ref_cascade._transform_for_if(X_benign_test, fit=False)
+
+    ocsvm = OneClassSVM(kernel="rbf", nu=0.02, gamma="scale").fit(X_b_sub_scaled)
+    ocsvm_thr = float(np.percentile(-ocsvm.decision_function(X_val_scaled), 100.0 * (1.0 - target_fpr)))
+    ocsvm_benign_fpr = float(np.mean(-ocsvm.decision_function(X_benign_test_scaled) > ocsvm_thr))
+
+    lof = LocalOutlierFactor(n_neighbors=35, novelty=True, contamination="auto").fit(X_b_sub_scaled)
+    lof_thr = float(np.percentile(-lof.decision_function(X_val_scaled), 100.0 * (1.0 - target_fpr)))
+    lof_benign_fpr = float(np.mean(-lof.decision_function(X_benign_test_scaled) > lof_thr))
 
     loao_experiments: List[dict] = []
 
@@ -215,6 +311,11 @@ def evaluate_loao(
         rule_fpr = float(np.mean(rule_baseline.predict_attack(X_benign_test)))
         rule_recall = float(np.mean(rule_baseline.predict_attack(X_atk_test)))
 
+        # 5) One-Class SVM & 6) Local Outlier Factor baselines
+        X_atk_scaled = ref_cascade._transform_for_if(X_atk_test, fit=False)
+        ocsvm_recall = float(np.mean(-ocsvm.decision_function(X_atk_scaled) > ocsvm_thr))
+        lof_recall = float(np.mean(-lof.decision_function(X_atk_scaled) > lof_thr))
+
         def _row(name: str, recall: float, fpr: float, extra: dict | None = None) -> dict:
             d = {
                 "detector": name,
@@ -245,6 +346,8 @@ def evaluate_loao(
                         },
                     ),
                     _row("Threshold-Rule Baseline", rule_recall, rule_fpr),
+                    _row("One-Class SVM (RBF)", ocsvm_recall, ocsvm_benign_fpr),
+                    _row("Local Outlier Factor", lof_recall, lof_benign_fpr),
                 ],
             }
         )
@@ -319,7 +422,35 @@ def main() -> None:
         json.dump(loao_res, f, indent=2)
 
     print("Saving trained model artifacts & replay stream...")
-    joblib.dump(model, args.outputs_dir / "cascade_model.joblib")
+    joblib_path = args.outputs_dir / "cascade_model.joblib"
+    joblib.dump(model, joblib_path)
+    rf_total_nodes = int(sum(est.tree_.node_count for est in model.rf.estimators_))
+    if_total_nodes = int(sum(est.tree_.node_count for est in model.iso_forest.estimators_))
+    time_split_res["model_footprint"] = {
+        "joblib_size_mb": round(joblib_path.stat().st_size / (1024 * 1024), 2),
+        "rf_estimators": int(model.rf.n_estimators),
+        "rf_max_depth": int(model.rf.max_depth),
+        "rf_total_nodes": rf_total_nodes,
+        "if_estimators": int(model.iso_forest.n_estimators),
+        "if_max_samples": int(model.iso_forest._max_samples),
+        "if_total_nodes": if_total_nodes,
+    }
+
+    # Feature Distribution Reference Profile + Chronological Train -> Test PSI Drift Report
+    ref_profile = compute_reference_profile(split.X_train.tolist(), bundle.feature_names)
+    test_drift = compute_psi_report(ref_profile, split.X_test.tolist(), bundle.feature_names)
+    drift_payload = {
+        "schema_version": "1.0.0",
+        "reference_split": "Chronological Train (120k+ flows)",
+        "reference_profile": ref_profile,
+        "chronological_test_psi": test_drift,
+    }
+    with open(args.outputs_dir / "drift_baseline.json", "w") as f:
+        json.dump(drift_payload, f, indent=2)
+
+    with open(args.outputs_dir / "time_split_results.json", "w") as f:
+        json.dump(time_split_res, f, indent=2)
+
     with open(args.outputs_dir / "feature_docs.json", "w") as f:
         json.dump(
             {

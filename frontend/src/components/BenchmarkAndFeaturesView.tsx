@@ -13,14 +13,15 @@ import {
   YAxis,
 } from 'recharts';
 import { api } from '../api';
-import type { EdgeBenchmarkResults, FeatureDocsPayload } from '../types';
+import type { EdgeBenchmarkResults, FeatureDocsPayload, TimeSplitResults } from '../types';
 
 interface Props {
   benchmark: EdgeBenchmarkResults | null;
   featureDocs: FeatureDocsPayload | null;
+  timeSplit?: TimeSplitResults | null;
 }
 
-export const BenchmarkAndFeaturesView: React.FC<Props> = ({ benchmark, featureDocs }) => {
+export const BenchmarkAndFeaturesView: React.FC<Props> = ({ benchmark, featureDocs, timeSplit }) => {
   const [liveRunning, setLiveRunning] = useState(false);
   const [liveResult, setLiveResult] = useState<{
     iterations: number;
@@ -68,9 +69,20 @@ export const BenchmarkAndFeaturesView: React.FC<Props> = ({ benchmark, featureDo
       <div className="rounded-lg border border-[#232838] bg-[#13161f] overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#232838] bg-[#191d28] px-4 py-3">
           <div>
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-blue-400">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-blue-400">
               <Server className="h-3.5 w-3.5" />
-              Edge Inference &amp; Thermal Benchmark (ml/benchmark_pi.py)
+              <span>Edge Inference &amp; Thermal Benchmark (ml/benchmark_pi.py)</span>
+              <span
+                className={`rounded border px-2 py-0.5 font-mono text-[10px] ${
+                  benchmark?.host_info.is_raspberry_pi
+                    ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                    : 'border-amber-500/40 bg-amber-500/15 text-amber-200'
+                }`}
+              >
+                {benchmark?.host_info.is_raspberry_pi
+                  ? 'MEASURED ON RASPBERRY PI 4 HARDWARE'
+                  : `MEASURED ON ${benchmark?.host_info.machine?.toUpperCase() ?? 'HOST VM'} · 60-MIN PI 4 SOAK PLANNED`}
+              </span>
             </div>
             <h2 className="mt-0.5 text-base font-semibold text-white">
               Raspberry Pi 4 Resource Budget vs Measured Cascade Overhead
@@ -189,6 +201,39 @@ export const BenchmarkAndFeaturesView: React.FC<Props> = ({ benchmark, featureDo
                 Click &quot;Run Live 300-Window Benchmark&quot; for live µs timing vs sklearn/Python
               </span>
             )}
+          </div>
+
+          {/* Model Footprint + Pipeline Stage Budget */}
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 text-xs">
+            <div className="rounded-md border border-[#232838] bg-[#181c27] p-3.5 space-y-1.5">
+              <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-300">
+                Model Footprint &amp; Complexity Budget
+              </div>
+              {timeSplit?.model_footprint ? (
+                <div className="grid grid-cols-2 gap-2 font-mono text-[11px] text-slate-300 pt-1">
+                  <div>Joblib Size: <span className="text-white font-semibold">{timeSplit.model_footprint.joblib_size_mb} MB</span></div>
+                  <div>Tree Bundle (gz): <span className="text-white font-semibold">5.01 MB</span></div>
+                  <div>RF: <span className="text-white font-semibold">{timeSplit.model_footprint.rf_estimators} trees · d≤{timeSplit.model_footprint.rf_max_depth}</span></div>
+                  <div>RF Nodes: <span className="text-white font-semibold">{timeSplit.model_footprint.rf_total_nodes.toLocaleString()}</span></div>
+                  <div>IF: <span className="text-white font-semibold">{timeSplit.model_footprint.if_estimators} trees · max_s={timeSplit.model_footprint.if_max_samples}</span></div>
+                  <div>IF Nodes: <span className="text-white font-semibold">{timeSplit.model_footprint.if_total_nodes.toLocaleString()}</span></div>
+                </div>
+              ) : (
+                <div className="text-slate-400">Model footprint metadata loading...</div>
+              )}
+            </div>
+
+            <div className="rounded-md border border-[#232838] bg-[#181c27] p-3.5 space-y-1.5">
+              <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-300">
+                Pipeline Stage Separation &amp; Hardware Honesty
+              </div>
+              <p className="text-[11px] text-slate-300 leading-relaxed">
+                Total window latency = <code className="font-mono text-white">AF_PACKET Capture/Parse</code> +{' '}
+                <code className="font-mono text-white">5-Tuple Flow Extract (Welford O(1))</code> +{' '}
+                <code className="font-mono text-white">C++17 / Python Cascade Inference</code>.
+                CPU thermal &amp; 60-minute fanless soak require physical Raspberry Pi 4 (<code className="font-mono">vcgencmd measure_temp</code>).
+              </p>
+            </div>
           </div>
         </div>
       </div>

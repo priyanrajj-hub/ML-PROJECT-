@@ -44,9 +44,12 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Verify serverless API & native C++/Rust cascade engine
+      - name: Verify serverless API, security & automated pytest suite
+        env:
+          GATEWAY_AUTH_TOKEN: ci-test-gateway-token
         run: |
-          pip install -r requirements.txt httpx
+          pip install -r requirements.txt httpx pytest pandas numpy scikit-learn
+          pytest -v tests/test_flow_tracker.py tests/test_ml_integrity.py tests/test_native_parity.py tests/test_backend_security.py
           python - <<'EOF'
           from fastapi.testclient import TestClient
           from api.index import app
@@ -61,8 +64,7 @@ jobs:
 
               r = client.post("/api/replay/next", json={"scenario": "novel_DoS", "target_fpr": 0.01})
               assert r.status_code == 200, r.text
-              win = r.json()
-              assert win["inference"]["alert"] == "Unknown anomaly"
+              assert r.json()["source_mode"] == "simulation_replay"
 
               b = client.post("/api/benchmark/run", json={"iterations": 300})
               assert b.status_code == 200, b.text

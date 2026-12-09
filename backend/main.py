@@ -12,6 +12,7 @@ Serves:
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -20,9 +21,9 @@ from typing import Dict, List, Optional
 import joblib
 import numpy as np
 import psutil
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -37,8 +38,17 @@ if str(ROOT_DIR) not in sys.path:
 if str(ML_DIR) not in sys.path:
     sys.path.insert(0, str(ML_DIR))
 
+from api.gateway_hub import GatewayHeartbeat, GatewayIngestEvent, gateway_hub  # noqa: E402
 from api.gemini_client import analyze_alert, ask_analyst, build_system_context  # noqa: E402
 from api.native_accel import NativeCascadeHandle, build_native_handles_from_sklearn  # noqa: E402
+from api.security import (  # noqa: E402
+    get_allowed_origins,
+    log_security_event,
+    rate_limiter,
+    sanitize_ai_question,
+    sanitize_error_message,
+    verify_gateway_token,
+)
 from benchmark_pi import read_cpu_temperature  # noqa: E402
 
 
@@ -80,9 +90,14 @@ class AppState:
         self.loao: dict = {}
         self.benchmark: dict = {}
         self.feature_docs: dict = {}
+        self.drift_baseline: dict = {}
         self.replay_samples: List[dict] = []
         self.replay_cursor: Dict[str, int] = {}
         self.global_window_seq: int = 0
+
+    def ensure_loaded(self) -> None:
+        if self.model is None:
+            self.load()
 
     def load(self) -> None:
         model_path = OUTPUTS_DIR / "cascade_model.joblib"
@@ -105,6 +120,7 @@ class AppState:
         self.loao = self._read_json(OUTPUTS_DIR / "loao_results.json")
         self.benchmark = self._read_json(OUTPUTS_DIR / "edge_benchmark.json")
         self.feature_docs = self._read_json(OUTPUTS_DIR / "feature_docs.json")
+        self.drift_baseline = self._read_json(OUTPUTS_DIR / "drift_baseline.json")
         self.replay_samples = self._read_json(OUTPUTS_DIR / "replay_samples.json", default=[])
 
     @staticmethod
@@ -117,19 +133,41 @@ class AppState:
 
 state = AppState()
 
+MAX_REQUEST_BYTES = 131_072  # 128 KB
+
 app = FastAPI(
     title="RPi4 Edge Network Intrusion Detection API",
-    version="1.0.0",
+    version="1.1.0",
     description="Two-stage Random Forest + Isolation Forest Cascade IDS for Raspberry Pi 4",
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=get_allowed_origins(),
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "X-Gateway-Token"],
 )
+
+
+@app.middleware("http")
+async def security_and_size_middleware(request: Request, call_next):
+    cl = request.headers.get("content-length")
+    if cl is not None:
+        try:
+            if int(cl) > MAX_REQUEST_BYTES:
+                return JSONResponse(status_code=413, content={"detail": "Request payload exceeds 128 KB limit."})
+        except ValueError:
+            return JSONResponse(status_code=400, content={"detail": "Invalid Content-Length header."})
+    try:
+        response = await call_next(request)
+    except Exception as exc:
+        log_security_event("unhandled_api_error", {"path": request.url.path, "error": sanitize_error_message(exc)})
+        return JSONResponse(status_code=500, content={"detail": "Internal server error."})
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    return response
 
 
 @app.on_event("startup")
@@ -199,14 +237,22 @@ def _infer_with_threshold(mdl, x_vec: np.ndarray, threshold: float, model_mode: 
 
 @app.get("/api/health")
 def health() -> dict:
+    state.ensure_loaded()
+    fnames = state.model.feature_names if state.model else []
+    snap = gateway_hub.snapshot(fnames, state.drift_baseline)
     return {
         "status": "ok",
+        "runtime": "local-uvicorn",
         "model_loaded": state.model is not None,
         "loao_models_loaded": sorted(state.loao_models.keys()),
-        "feature_count": len(state.model.feature_names) if state.model else 0,
+        "feature_count": len(fnames),
+        "feature_schema_version": "1.0.0",
         "if_threshold": round(float(state.model.if_threshold), 6) if state.model else None,
         "target_fpr": state.model.target_fpr if state.model else None,
         "inference_engine": state.engine_name,
+        "gateway_connected": snap["gateway_connected"],
+        "gateway_auth_configured": bool(os.environ.get("GATEWAY_AUTH_TOKEN", "").strip()),
+        "source_modes": ["simulation_replay", "live_gateway"],
     }
 
 
@@ -292,8 +338,87 @@ def samples() -> dict:
     }
 
 
+@app.get("/api/metrics/drift")
+def metrics_drift() -> dict:
+    state.ensure_loaded()
+    fnames = state.model.feature_names if state.model else []
+    snap = gateway_hub.snapshot(fnames, state.drift_baseline)
+    return {
+        **(state.drift_baseline or {}),
+        "live_psi_drift": snap.get("live_psi_drift"),
+        "live_sample_count": len(snap.get("recent_events", [])),
+    }
+
+
+@app.post("/api/gateway/heartbeat")
+async def gateway_heartbeat(
+    hb: GatewayHeartbeat,
+    request: Request,
+    x_gateway_token: Optional[str] = Header(default=None),
+) -> dict:
+    rate_limiter.check(request, "gateway_hb", max_calls=120)
+    verify_gateway_token(x_gateway_token)
+    state.ensure_loaded()
+    rec = gateway_hub.record_heartbeat(hb)
+    await gateway_hub.broadcast({"type": "heartbeat", "payload": rec})
+    return {"status": "ok", "gateway_id": hb.gateway_id, "last_seen_utc": rec["last_seen_utc"]}
+
+
+@app.post("/api/gateway/ingest")
+async def gateway_ingest(
+    ev: GatewayIngestEvent,
+    request: Request,
+    x_gateway_token: Optional[str] = Header(default=None),
+) -> dict:
+    rate_limiter.check(request, "gateway_ingest", max_calls=360)
+    verify_gateway_token(x_gateway_token)
+    state.ensure_loaded()
+    fnames = state.model.feature_names if state.model else []
+    missing = [f for f in fnames if f not in ev.features]
+    if missing:
+        raise HTTPException(status_code=422, detail=f"Missing feature columns: {missing[:5]}")
+    payload = gateway_hub.record_event(ev)
+    await gateway_hub.broadcast({"type": "event", "payload": payload})
+    return {"status": "ingested", "event_id": ev.event_id, "source_mode": "live_gateway"}
+
+
+@app.get("/api/gateway/status")
+def gateway_status() -> dict:
+    state.ensure_loaded()
+    fnames = state.model.feature_names if state.model else []
+    snap = gateway_hub.snapshot(fnames, state.drift_baseline)
+    snap["source_mode"] = "live_gateway"
+    snap["gateway_auth_configured"] = bool(os.environ.get("GATEWAY_AUTH_TOKEN", "").strip())
+    return snap
+
+
+@app.websocket("/ws/live")
+async def websocket_live(websocket: WebSocket) -> None:
+    await websocket.accept()
+    state.ensure_loaded()
+    fnames = state.model.feature_names if state.model else []
+    gateway_hub.sockets.append(websocket)
+    try:
+        await websocket.send_json(
+            {"type": "snapshot", "payload": gateway_hub.snapshot(fnames, state.drift_baseline)}
+        )
+        while True:
+            msg = await websocket.receive_text()
+            if msg == "refresh":
+                await websocket.send_json(
+                    {"type": "snapshot", "payload": gateway_hub.snapshot(fnames, state.drift_baseline)}
+                )
+    except WebSocketDisconnect:
+        pass
+    finally:
+        if websocket in gateway_hub.sockets:
+            gateway_hub.sockets.remove(websocket)
+
+
 @app.post("/api/predict")
-def predict(req: PredictRequest) -> dict:
+def predict(req: PredictRequest, request: Request) -> dict:
+    rate_limiter.check(request, "predict", max_calls=180)
+    state.ensure_loaded()
     feature_names = state.model.feature_names
     missing = [f for f in feature_names if f not in req.features]
     if missing:
@@ -308,7 +433,9 @@ def predict(req: PredictRequest) -> dict:
 
 
 @app.post("/api/replay/next")
-def replay_next(req: ReplayRequest) -> dict:
+def replay_next(req: ReplayRequest, request: Request) -> dict:
+    rate_limiter.check(request, "replay", max_calls=360)
+    state.ensure_loaded()
     if not state.replay_samples:
         raise HTTPException(status_code=500, detail="Replay samples unavailable")
 
@@ -371,6 +498,7 @@ def replay_next(req: ReplayRequest) -> dict:
 
     return {
         "window_id": f"WIN-{seq_id:05d}",
+        "source_mode": "simulation_replay",
         "timestamp": time.strftime("%H:%M:%S"),
         "display_src_ip": display_src_ip,
         "ground_truth": gt,
@@ -382,7 +510,9 @@ def replay_next(req: ReplayRequest) -> dict:
 
 
 @app.post("/api/benchmark/run")
-def benchmark_run(req: BenchmarkRunRequest) -> dict:
+def benchmark_run(req: BenchmarkRunRequest, request: Request) -> dict:
+    rate_limiter.check(request, "benchmark", max_calls=20)
+    state.ensure_loaded()
     if not state.replay_samples:
         raise HTTPException(status_code=500, detail="Replay samples unavailable")
 
@@ -469,21 +599,29 @@ def benchmark_run(req: BenchmarkRunRequest) -> dict:
 
 
 @app.post("/api/ai/ask")
-def ai_ask(req: AiAskRequest) -> dict:
+def ai_ask(req: AiAskRequest, request: Request) -> dict:
+    rate_limiter.check(request, "ai_ask", max_calls=25)
+    safe_q = sanitize_ai_question(req.question)
+    state.ensure_loaded()
     ctx = build_system_context(state.time_split, state.loao, state.benchmark, state.feature_docs)
+    trimmed_history = (req.history or [])[-12:]
     try:
-        return ask_analyst(req.question, ctx, window_context=req.window_context, history=req.history)
+        return ask_analyst(safe_q, ctx, window_context=req.window_context, history=trimmed_history)
     except Exception as exc:
-        raise HTTPException(status_code=502, detail=str(exc))
+        log_security_event("ai_ask_error", {"error": sanitize_error_message(exc)})
+        raise HTTPException(status_code=502, detail=sanitize_error_message(exc))
 
 
 @app.post("/api/ai/alert")
-def ai_alert(req: AiAlertRequest) -> dict:
+def ai_alert(req: AiAlertRequest, request: Request) -> dict:
+    rate_limiter.check(request, "ai_alert", max_calls=25)
+    state.ensure_loaded()
     ctx = build_system_context(state.time_split, state.loao, state.benchmark, state.feature_docs)
     try:
         return analyze_alert(req.window_event, ctx)
     except Exception as exc:
-        raise HTTPException(status_code=502, detail=str(exc))
+        log_security_event("ai_alert_error", {"error": sanitize_error_message(exc)})
+        raise HTTPException(status_code=502, detail=sanitize_error_message(exc))
 
 
 if FRONTEND_DIST.exists():

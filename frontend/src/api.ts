@@ -1,8 +1,10 @@
 import type {
   AiAlertResponse,
   AiAskResponse,
+  DriftResponse,
   EdgeBenchmarkResults,
   FeatureDocsPayload,
+  GatewayStatusResponse,
   InferenceResult,
   LoaoResults,
   ReplayEvent,
@@ -26,11 +28,15 @@ export const api = {
       feature_count: number;
       if_threshold: number;
       inference_engine?: string;
+      gateway_connected?: boolean;
+      gateway_auth_configured?: boolean;
     }>('/api/health'),
   overview: () => fetchJson<Record<string, any>>('/api/overview'),
   timeSplit: () => fetchJson<TimeSplitResults>('/api/metrics/time-split'),
   loao: () => fetchJson<LoaoResults>('/api/metrics/loao'),
   benchmark: () => fetchJson<EdgeBenchmarkResults>('/api/metrics/benchmark'),
+  drift: () => fetchJson<DriftResponse>('/api/metrics/drift'),
+  gatewayStatus: () => fetchJson<GatewayStatusResponse>('/api/gateway/status'),
   features: () => fetchJson<FeatureDocsPayload>('/api/features'),
   samples: () =>
     fetchJson<{

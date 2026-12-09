@@ -53,7 +53,7 @@ const STAGES = [
   {
     id: 4,
     code: 'STAGE 04',
-    title: 'Stage 2: Unsupervised Isolation Forest (Zero-Day Guard)',
+    title: 'Stage 2: Unsupervised Isolation Forest (Unseen Attack Guard)',
     subtitle: 'Fitted ONLY on Benign Train · log1p + RobustScaler · 1% FPR threshold',
     summary:
       'Closed-set classifiers fail silently on unseen attack families (predicting "Benign"). Stage 2 audits every window Stage 1 cleared as Benign against a learned manifold of normal traffic.',

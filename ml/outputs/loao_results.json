@@ -39,6 +39,18 @@
           "novel_attack_recall": 0.0107,
           "benign_fpr": 0.0066,
           "false_alarms_per_hour": 4.75
+        },
+        {
+          "detector": "One-Class SVM (RBF)",
+          "novel_attack_recall": 0.5514,
+          "benign_fpr": 0.00772,
+          "false_alarms_per_hour": 5.56
+        },
+        {
+          "detector": "Local Outlier Factor",
+          "novel_attack_recall": 0.3387,
+          "benign_fpr": 0.00881,
+          "false_alarms_per_hour": 6.34
         }
       ]
     },
@@ -73,6 +85,18 @@
           "novel_attack_recall": 0.0012,
           "benign_fpr": 0.0066,
           "false_alarms_per_hour": 4.75
+        },
+        {
+          "detector": "One-Class SVM (RBF)",
+          "novel_attack_recall": 0.0012,
+          "benign_fpr": 0.00772,
+          "false_alarms_per_hour": 5.56
+        },
+        {
+          "detector": "Local Outlier Factor",
+          "novel_attack_recall": 0.0035,
+          "benign_fpr": 0.00881,
+          "false_alarms_per_hour": 6.34
         }
       ]
     },
@@ -107,6 +131,18 @@
           "novel_attack_recall": 0.0,
           "benign_fpr": 0.0066,
           "false_alarms_per_hour": 4.75
+        },
+        {
+          "detector": "One-Class SVM (RBF)",
+          "novel_attack_recall": 0.0,
+          "benign_fpr": 0.00772,
+          "false_alarms_per_hour": 5.56
+        },
+        {
+          "detector": "Local Outlier Factor",
+          "novel_attack_recall": 0.0,
+          "benign_fpr": 0.00881,
+          "false_alarms_per_hour": 6.34
         }
       ]
     }

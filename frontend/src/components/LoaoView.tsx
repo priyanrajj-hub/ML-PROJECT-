@@ -49,11 +49,14 @@ export const LoaoView: React.FC<Props> = ({ data }) => {
       <div className="rounded-lg border border-[#232838] bg-[#13161f] overflow-hidden">
         <div className="border-b border-[#232838] bg-[#191d28] px-4 py-3 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-violet-300">
-              Leave-One-Attack-Out (LOAO) Evaluation
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-violet-300">
+              <span>Unseen Attack Family Evaluation · Leave-One-Attack-Out (LOAO)</span>
+              <span className="rounded border border-blue-500/40 bg-blue-500/10 px-2 py-0.5 text-[10px] font-mono text-blue-300">
+                CIC-IDS2018 SUBSET
+              </span>
             </div>
             <h2 className="mt-0.5 text-base font-semibold text-white">
-              Novel Attack Recall vs False Alarms / Hour (5s Windows)
+              Unseen Attack Family Recall vs False Alarms / Hour (5s Windows)
             </h2>
           </div>
 
@@ -84,10 +87,10 @@ export const LoaoView: React.FC<Props> = ({ data }) => {
         <div className="rounded-lg border border-[#232838] bg-[#13161f] overflow-hidden">
           <div className="border-b border-[#232838] bg-[#191d28] px-4 py-2.5">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-200">
-              Novel Attack Recall (%) — Higher is Better
+              Unseen Attack Family Recall (%) — Higher is Better
             </h3>
             <p className="text-[11px] text-slate-400">
-              RF Alone vs Isolation Forest vs Cascade vs Threshold-Rule Baseline
+              RF Alone vs IF vs Cascade vs Rule Baseline vs One-Class SVM vs Local Outlier Factor
             </p>
           </div>
           <div className="p-4 h-72 w-full">
@@ -110,6 +113,8 @@ export const LoaoView: React.FC<Props> = ({ data }) => {
                 <Bar dataKey="Isolation Forest Alone" fill="#3b82f6" radius={[3, 3, 0, 0]} />
                 <Bar dataKey="Cascade (RF + IF)" fill="#8b5cf6" radius={[3, 3, 0, 0]} />
                 <Bar dataKey="Threshold-Rule Baseline" fill="#eab308" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="One-Class SVM (RBF)" fill="#06b6d4" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="Local Outlier Factor" fill="#10b981" radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -144,6 +149,8 @@ export const LoaoView: React.FC<Props> = ({ data }) => {
                 <Bar dataKey="Isolation Forest Alone" fill="#3b82f6" radius={[3, 3, 0, 0]} />
                 <Bar dataKey="Cascade (RF + IF)" fill="#8b5cf6" radius={[3, 3, 0, 0]} />
                 <Bar dataKey="Threshold-Rule Baseline" fill="#eab308" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="One-Class SVM (RBF)" fill="#06b6d4" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="Local Outlier Factor" fill="#10b981" radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

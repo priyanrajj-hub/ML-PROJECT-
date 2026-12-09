@@ -13,10 +13,11 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import type { TimeSplitResults } from '../types';
+import type { DriftResponse, TimeSplitResults } from '../types';
 
 interface Props {
   data: TimeSplitResults | null;
+  drift?: DriftResponse | null;
 }
 
 const CLASS_COLORS: Record<string, string> = {
@@ -26,7 +27,7 @@ const CLASS_COLORS: Record<string, string> = {
   BruteForce: '#eab308',
 };
 
-export const TimeSplitView: React.FC<Props> = ({ data }) => {
+export const TimeSplitView: React.FC<Props> = ({ data, drift }) => {
   const [curveTab, setCurveTab] = useState<'roc' | 'pr'>('roc');
 
   if (!data) {
@@ -42,14 +43,38 @@ export const TimeSplitView: React.FC<Props> = ({ data }) => {
   return (
     <div className="space-y-4">
       {/* KPI Strip */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-6">
         <div className="rounded-lg border border-[#232838] border-l-2 border-l-blue-500 bg-[#13161f] p-3.5">
-          <div className="text-xs text-slate-400">Macro F1 (Time-Split Test)</div>
+          <div className="text-xs text-slate-400">Macro F1 (Time-Split)</div>
           <div className="mt-1 font-mono text-2xl font-semibold text-blue-300">
             {(data.macro_f1 * 100).toFixed(2)}%
           </div>
           <div className="mt-0.5 text-[11px] text-slate-500">
-            Weighted F1: {(data.weighted_f1 * 100).toFixed(2)}%
+            {data.macro_f1_ci95
+              ? `95% CI [${(data.macro_f1_ci95[0] * 100).toFixed(1)}–${(data.macro_f1_ci95[1] * 100).toFixed(1)}%]`
+              : `Weighted F1: ${(data.weighted_f1 * 100).toFixed(2)}%`}
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-[#232838] border-l-2 border-l-cyan-500 bg-[#13161f] p-3.5">
+          <div className="text-xs text-slate-400">Balanced Accuracy</div>
+          <div className="mt-1 font-mono text-2xl font-semibold text-cyan-300">
+            {data.balanced_accuracy != null ? `${(data.balanced_accuracy * 100).toFixed(2)}%` : '—'}
+          </div>
+          <div className="mt-0.5 text-[11px] text-slate-500">
+            {data.balanced_accuracy_ci95
+              ? `95% CI [${(data.balanced_accuracy_ci95[0] * 100).toFixed(1)}–${(data.balanced_accuracy_ci95[1] * 100).toFixed(1)}%]`
+              : `Raw Acc: ${(data.accuracy * 100).toFixed(2)}%`}
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-[#232838] border-l-2 border-l-indigo-500 bg-[#13161f] p-3.5">
+          <div className="text-xs text-slate-400">Matthews Corr (MCC)</div>
+          <div className="mt-1 font-mono text-2xl font-semibold text-indigo-300">
+            {data.mcc != null ? data.mcc.toFixed(4) : '—'}
+          </div>
+          <div className="mt-0.5 text-[11px] text-slate-500">
+            Imbalance-robust [-1, +1]
           </div>
         </div>
 
@@ -59,12 +84,12 @@ export const TimeSplitView: React.FC<Props> = ({ data }) => {
             {(data.cascade_summary.attack_recall * 100).toFixed(2)}%
           </div>
           <div className="mt-0.5 text-[11px] text-slate-500">
-            Accuracy: {(data.accuracy * 100).toFixed(2)}%
+            Raw Acc: {(data.accuracy * 100).toFixed(2)}%
           </div>
         </div>
 
         <div className="rounded-lg border border-[#232838] border-l-2 border-l-amber-500 bg-[#13161f] p-3.5">
-          <div className="text-xs text-slate-400">False Alarms / Hour (5s window)</div>
+          <div className="text-xs text-slate-400">False Alarms / Hr (5s)</div>
           <div className="mt-1 font-mono text-2xl font-semibold text-amber-300">
             {data.cascade_summary.false_alarms_per_hour_5s_window}
           </div>
@@ -80,7 +105,7 @@ export const TimeSplitView: React.FC<Props> = ({ data }) => {
           </div>
           <div className="mt-0.5 text-[11px] text-slate-500">
             {data.if_calibration.percentile.toFixed(1)}th pct ·{' '}
-            {data.split_metadata.benign_val_rows.toLocaleString()} val rows
+            {data.split_metadata.benign_val_rows.toLocaleString()} val
           </div>
         </div>
       </div>
@@ -97,7 +122,10 @@ export const TimeSplitView: React.FC<Props> = ({ data }) => {
             <code className="font-mono text-blue-300">class_weight=&quot;balanced&quot;</code> on Train only.
           </span>
         </div>
-        <span className="font-mono text-[11px] text-slate-400">
+        <span className="inline-flex items-center gap-2 font-mono text-[11px] text-slate-400">
+          <span className="rounded border border-blue-500/40 bg-blue-500/10 px-2 py-0.5 text-blue-300">
+            CSE-CIC-IDS2018 SUBSET
+          </span>
           {data.dataset_stats.rows_used.toLocaleString()} cleaned flows
         </span>
       </div>
@@ -119,6 +147,7 @@ export const TimeSplitView: React.FC<Props> = ({ data }) => {
                     <th className="py-2 pr-3">Class</th>
                     <th className="py-2 px-3 text-right">Precision</th>
                     <th className="py-2 px-3 text-right">Recall</th>
+                    <th className="py-2 px-3 text-right">FNR</th>
                     <th className="py-2 px-3 text-right">F1-Score</th>
                     <th className="py-2 pl-3 text-right">Test Support</th>
                   </tr>
@@ -126,6 +155,7 @@ export const TimeSplitView: React.FC<Props> = ({ data }) => {
                 <tbody className="divide-y divide-[#1f2433]">
                   {data.classes.map((cls) => {
                     const m = data.per_class[cls];
+                    const fnrVal = m.fnr != null ? m.fnr : 1 - m.recall;
                     return (
                       <tr key={cls} className="hover:bg-[#1a1f2c]">
                         <td className="py-2.5 pr-3 font-semibold flex items-center gap-2 text-slate-100">
@@ -140,6 +170,9 @@ export const TimeSplitView: React.FC<Props> = ({ data }) => {
                         </td>
                         <td className="py-2.5 px-3 text-right font-mono text-slate-200">
                           {(m.recall * 100).toFixed(2)}%
+                        </td>
+                        <td className="py-2.5 px-3 text-right font-mono text-amber-300">
+                          {(fnrVal * 100).toFixed(2)}%
                         </td>
                         <td className="py-2.5 px-3 text-right font-mono font-semibold text-blue-300">
                           {(m.f1 * 100).toFixed(2)}%
@@ -367,6 +400,113 @@ export const TimeSplitView: React.FC<Props> = ({ data }) => {
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
+          </div>
+        </div>
+      </div>
+      {/* Baselines, Threshold Sensitivity Sweep & Feature Drift (PSI) */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="rounded-lg border border-[#232838] bg-[#13161f] overflow-hidden">
+          <div className="border-b border-[#232838] bg-[#191d28] px-4 py-2.5">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-200">
+              Supervised Baseline Comparison
+            </h3>
+            <p className="text-[11px] text-slate-400">Chronological test split (same 18 features)</p>
+          </div>
+          <div className="p-4 overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-[#232838] text-[10px] uppercase text-slate-400">
+                <tr>
+                  <th className="py-1.5 pr-2">Model</th>
+                  <th className="py-1.5 px-2 text-right">Macro-F1</th>
+                  <th className="py-1.5 px-2 text-right">Bal Acc</th>
+                  <th className="py-1.5 pl-2 text-right">MCC</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#1f2433]">
+                {(data.supervised_baselines ?? []).map((b) => (
+                  <tr key={b.model}>
+                    <td className="py-2 pr-2 font-medium text-slate-200">{b.model}</td>
+                    <td className="py-2 px-2 text-right font-mono text-blue-300">
+                      {(b.macro_f1 * 100).toFixed(2)}%
+                    </td>
+                    <td className="py-2 px-2 text-right font-mono text-slate-300">
+                      {(b.balanced_accuracy * 100).toFixed(2)}%
+                    </td>
+                    <td className="py-2 pl-2 text-right font-mono text-indigo-300">{b.mcc.toFixed(4)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-[#232838] bg-[#13161f] overflow-hidden">
+          <div className="border-b border-[#232838] bg-[#191d28] px-4 py-2.5">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-200">
+              IF Threshold Sensitivity Sweep
+            </h3>
+            <p className="text-[11px] text-slate-400">Target FPR vs False Alarms/Hr trade-off</p>
+          </div>
+          <div className="p-4 overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-[#232838] text-[10px] uppercase text-slate-400">
+                <tr>
+                  <th className="py-1.5 pr-2">Target FPR</th>
+                  <th className="py-1.5 px-2 text-right">τ</th>
+                  <th className="py-1.5 px-2 text-right">Recall</th>
+                  <th className="py-1.5 pl-2 text-right">FA/hr</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#1f2433]">
+                {(data.threshold_sensitivity ?? []).map((row) => (
+                  <tr key={row.target_fpr}>
+                    <td className="py-1.5 pr-2 font-mono text-slate-200">{(row.target_fpr * 100).toFixed(1)}%</td>
+                    <td className="py-1.5 px-2 text-right font-mono text-slate-400">{row.threshold.toFixed(3)}</td>
+                    <td className="py-1.5 px-2 text-right font-mono text-emerald-300">
+                      {(row.attack_recall * 100).toFixed(1)}%
+                    </td>
+                    <td className="py-1.5 pl-2 text-right font-mono text-amber-300">{row.false_alarms_per_hour}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-[#232838] bg-[#13161f] overflow-hidden">
+          <div className="border-b border-[#232838] bg-[#191d28] px-4 py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-200">
+                Temporal Feature Drift (PSI)
+              </h3>
+              <p className="text-[11px] text-slate-400">Train → Chronological Test shift</p>
+            </div>
+            {drift?.chronological_test_psi && (
+              <span className="rounded border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] text-amber-300">
+                max PSI {drift.chronological_test_psi.max_psi}
+              </span>
+            )}
+          </div>
+          <div className="p-4 space-y-2 max-h-56 overflow-y-auto">
+            {(drift?.chronological_test_psi?.per_feature ?? []).slice(0, 7).map((f) => (
+              <div key={f.feature} className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-mono text-slate-200 truncate">{f.feature}</span>
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="font-mono text-slate-400">{f.psi.toFixed(3)}</span>
+                  <span
+                    className={`rounded border px-1.5 py-0.5 font-mono text-[10px] uppercase ${
+                      f.status === 'ood'
+                        ? 'border-red-500/40 bg-red-500/15 text-red-300'
+                        : f.status === 'moderate_drift'
+                        ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
+                        : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                    }`}
+                  >
+                    {f.status}
+                  </span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

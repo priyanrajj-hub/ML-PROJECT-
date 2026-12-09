@@ -191,8 +191,11 @@ def main() -> None:
         "edge_benchmark.json",
         "feature_docs.json",
         "replay_samples.json",
+        "drift_baseline.json",
     ]:
-        shutil.copy2(OUTPUTS_DIR / json_name, API_BUNDLE_DIR / json_name)
+        src = OUTPUTS_DIR / json_name
+        if src.exists():
+            shutil.copy2(src, API_BUNDLE_DIR / json_name)
 
     print(f"Exported Vercel bundle to {API_BUNDLE_DIR} ({out_gz.stat().st_size / 1024 / 1024:.2f} MB gzipped)")
 

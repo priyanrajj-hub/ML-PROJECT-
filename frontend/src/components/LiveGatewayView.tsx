@@ -1,15 +1,19 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Activity,
   AlertTriangle,
   ArrowRight,
   Bot,
+  Cpu,
   Info,
   Pause,
   Play,
+  Radio,
   ShieldAlert,
   ShieldCheck,
   SkipForward,
   Sparkles,
+  WifiOff,
 } from 'lucide-react';
 import {
   Area,
@@ -22,7 +26,13 @@ import {
   YAxis,
 } from 'recharts';
 import { api } from '../api';
-import type { AiAlertResponse, EdgeBenchmarkResults, ReplayEvent, TimeSplitResults } from '../types';
+import type {
+  AiAlertResponse,
+  EdgeBenchmarkResults,
+  GatewayStatusResponse,
+  ReplayEvent,
+  TimeSplitResults,
+} from '../types';
 
 interface Props {
   timeSplit: TimeSplitResults | null;
@@ -40,9 +50,17 @@ const SCENARIOS = [
   { id: 'DoS', label: 'Known: DoS' },
   { id: 'DDoS', label: 'Known: DDoS' },
   { id: 'BruteForce', label: 'Known: BruteForce' },
-  { id: 'novel_DoS', label: 'Zero-Day (Unseen DoS)' },
-  { id: 'novel_DDoS', label: 'Zero-Day (Unseen DDoS)' },
+  { id: 'novel_DoS', label: 'Unseen Family (LOAO DoS)' },
+  { id: 'novel_DDoS', label: 'Unseen Family (LOAO DDoS)' },
 ];
+
+const SEVERITY_STYLE: Record<string, string> = {
+  CRITICAL: 'border-red-500/50 bg-red-500/20 text-red-200',
+  HIGH: 'border-orange-500/40 bg-orange-500/15 text-orange-200',
+  MEDIUM: 'border-amber-500/40 bg-amber-500/15 text-amber-200',
+  LOW: 'border-blue-500/30 bg-blue-500/10 text-blue-300',
+  NONE: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
+};
 
 const BADGE_STYLE: Record<string, string> = {
   Benign: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
@@ -61,6 +79,9 @@ export const LiveGatewayView: React.FC<Props> = ({
   onActiveEventChange,
   onOpenAiAnalyst,
 }) => {
+  const [operatingMode, setOperatingMode] = useState<'simulation' | 'live_pi'>('simulation');
+  const [gatewayStatus, setGatewayStatus] = useState<GatewayStatusResponse | null>(null);
+  const [wsConnected, setWsConnected] = useState(false);
   const [running, setRunning] = useState(true);
   const [speedMs, setSpeedMs] = useState(1100);
   const [scenario, setScenario] = useState('mixed');
@@ -72,6 +93,57 @@ export const LiveGatewayView: React.FC<Props> = ({
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    let closed = false;
+    let pollTimer: number | null = null;
+    let ws: WebSocket | null = null;
+
+    const refreshStatus = async () => {
+      try {
+        const st = await api.gatewayStatus();
+        if (!closed) setGatewayStatus(st);
+      } catch {
+        // Ignore transient poll errors when offline
+      }
+    };
+    refreshStatus();
+
+    try {
+      const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
+      ws = new WebSocket(`${proto}://${window.location.host}/ws/live`);
+      ws.onopen = () => {
+        if (!closed) setWsConnected(true);
+      };
+      ws.onmessage = (evt) => {
+        try {
+          const msg = JSON.parse(evt.data);
+          if (msg.type === 'snapshot') {
+            setGatewayStatus(msg.payload as GatewayStatusResponse);
+          } else if (msg.type === 'event' || msg.type === 'heartbeat') {
+            refreshStatus();
+          }
+        } catch {
+          // ignore parse error
+        }
+      };
+      ws.onclose = () => {
+        if (!closed) setWsConnected(false);
+      };
+      ws.onerror = () => {
+        if (!closed) setWsConnected(false);
+      };
+    } catch {
+      setWsConnected(false);
+    }
+
+    pollTimer = window.setInterval(refreshStatus, 3500);
+    return () => {
+      closed = true;
+      if (pollTimer) window.clearInterval(pollTimer);
+      if (ws && ws.readyState < 2) ws.close();
+    };
+  }, []);
 
   const handleAnalyzeAlert = async (ev: ReplayEvent) => {
     setAiLoading(true);
@@ -153,10 +225,222 @@ export const LiveGatewayView: React.FC<Props> = ({
     activeEvent?.inference.if_threshold ?? timeSplit?.if_calibration.threshold ?? 0.619;
   const stage1Active = activeEvent?.inference.stage.startsWith('Stage 1');
   const stage2Flagged = activeEvent?.inference.alert === 'Unknown anomaly';
+  const primaryGw = gatewayStatus?.gateways?.[0] ?? null;
 
   return (
     <div className="space-y-4">
-      {/* Control Toolbar + Live Pipeline Trace */}
+      {/* Strict Operating Mode Switcher: Simulation Replay vs Live Raspberry Pi */}
+      <div className="rounded-lg border border-[#232838] bg-[#13161f] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={() => setOperatingMode('simulation')}
+            className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition ${
+              operatingMode === 'simulation'
+                ? 'border-blue-500/60 bg-blue-500/20 text-blue-200'
+                : 'border-[#272d3f] bg-[#181c27] text-slate-400 hover:text-white'
+            }`}
+          >
+            <Activity className="h-3.5 w-3.5" />
+            SIMULATION MODE · Held-Out Replay
+          </button>
+
+          <button
+            onClick={() => setOperatingMode('live_pi')}
+            className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition ${
+              operatingMode === 'live_pi'
+                ? 'border-emerald-500/60 bg-emerald-500/20 text-emerald-200'
+                : 'border-[#272d3f] bg-[#181c27] text-slate-400 hover:text-white'
+            }`}
+          >
+            <Radio className="h-3.5 w-3.5" />
+            LIVE RASPBERRY PI MODE ({gatewayStatus?.total_live_events ?? 0} live events)
+          </button>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+          <span
+            className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1 ${
+              operatingMode === 'simulation'
+                ? 'border-amber-500/40 bg-amber-500/10 text-amber-200'
+                : gatewayStatus?.gateway_connected
+                ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                : 'border-red-500/40 bg-red-500/10 text-red-300'
+            }`}
+          >
+            {operatingMode === 'simulation'
+              ? 'HELD-OUT CIC-IDS2018 REPLAY · NOT LIVE TRAFFIC'
+              : gatewayStatus?.gateway_connected
+              ? `LIVE GATEWAY ONLINE · ${primaryGw?.gateway_id ?? 'rpi4'}`
+              : 'NO RASPBERRY PI CONNECTED · SHOWING N/A'}
+          </span>
+        </div>
+      </div>
+
+      {operatingMode === 'live_pi' ? (
+        <div className="space-y-4">
+          {/* Genuine Live Gateway Telemetry Strip — never fabricates offline values */}
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-6">
+            <div className="rounded-lg border border-[#232838] border-l-2 border-l-emerald-500 bg-[#13161f] p-3.5">
+              <div className="text-[11px] text-slate-400">Gateway Connection</div>
+              <div className="mt-1 font-mono text-lg font-semibold text-white flex items-center gap-1.5">
+                {gatewayStatus?.gateway_connected ? (
+                  <span className="text-emerald-400">CONNECTED</span>
+                ) : (
+                  <span className="text-slate-400 flex items-center gap-1">
+                    <WifiOff className="h-4 w-4 text-red-400" /> OFFLINE
+                  </span>
+                )}
+              </div>
+              <div className="text-[10px] text-slate-500 font-mono">
+                {wsConnected ? 'WebSocket /ws/live' : 'HTTP poll fallback'}
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-[#232838] border-l-2 border-l-blue-500 bg-[#13161f] p-3.5">
+              <div className="text-[11px] text-slate-400">Live Flows Scored</div>
+              <div className="mt-1 font-mono text-2xl font-semibold text-white">
+                {gatewayStatus?.total_live_events ?? 0}
+              </div>
+              <div className="text-[10px] text-slate-500">
+                Attacks: {gatewayStatus?.total_live_attacks ?? 0}
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-[#232838] border-l-2 border-l-cyan-500 bg-[#13161f] p-3.5">
+              <div className="text-[11px] text-slate-400">Gateway CPU / RAM</div>
+              <div className="mt-1 font-mono text-lg font-semibold text-slate-100">
+                {primaryGw?.cpu_pct != null ? `${primaryGw.cpu_pct}%` : 'N/A'} ·{' '}
+                {primaryGw?.rss_memory_mb != null ? `${primaryGw.rss_memory_mb}MB` : 'N/A'}
+              </div>
+              <div className="text-[10px] text-slate-500 truncate">
+                {primaryGw ? `Uptime ${primaryGw.uptime_sec}s` : 'Awaiting heartbeat'}
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-[#232838] border-l-2 border-l-amber-500 bg-[#13161f] p-3.5">
+              <div className="text-[11px] text-slate-400">Pi CPU Thermal</div>
+              <div className="mt-1 font-mono text-xl font-semibold text-amber-300">
+                {primaryGw?.temp_c != null ? `${primaryGw.temp_c}°C` : 'N/A'}
+              </div>
+              <div className="text-[10px] text-slate-500 truncate">
+                {primaryGw?.temp_source ?? 'No thermal sensor'}
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-[#232838] border-l-2 border-l-red-500 bg-[#13161f] p-3.5">
+              <div className="text-[11px] text-slate-400">Socket Drops / Malformed</div>
+              <div className="mt-1 font-mono text-lg font-semibold text-slate-100">
+                {primaryGw?.capture_stats
+                  ? `${primaryGw.capture_stats.socket_drops ?? 0} / ${primaryGw.capture_stats.malformed_packets ?? 0}`
+                  : 'N/A'}
+              </div>
+              <div className="text-[10px] text-slate-500">
+                {primaryGw?.capture_stats
+                  ? `IPv6:${primaryGw.capture_stats.ipv6_packets ?? 0} VLAN:${primaryGw.capture_stats.vlan_packets ?? 0}`
+                  : 'Capture inactive'}
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-[#232838] border-l-2 border-l-violet-500 bg-[#13161f] p-3.5">
+              <div className="text-[11px] text-slate-400">Live Drift (PSI)</div>
+              <div className="mt-1 font-mono text-xl font-semibold text-violet-300">
+                {gatewayStatus?.live_psi_drift ? gatewayStatus.live_psi_drift.max_psi : 'N/A'}
+              </div>
+              <div className="text-[10px] text-slate-500 truncate">
+                {gatewayStatus?.live_psi_drift
+                  ? `${gatewayStatus.live_psi_drift.ood_features.length} OOD features`
+                  : 'Needs ≥5 live flows'}
+              </div>
+            </div>
+          </div>
+
+          {/* Live Security Events Table */}
+          <div className="rounded-lg border border-[#232838] bg-[#13161f] overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#232838] bg-[#191d28] px-4 py-2.5">
+              <div className="flex items-center gap-2">
+                <Cpu className="h-4 w-4 text-emerald-400" />
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-200">
+                  Live Authenticated Raspberry Pi Security Events
+                </h3>
+              </div>
+              <span className="font-mono text-[11px] text-slate-400">
+                Engine: {primaryGw?.inference_engine ?? 'N/A'} · Schema v{primaryGw?.feature_schema_version ?? '1.0.0'}
+              </span>
+            </div>
+
+            {gatewayStatus && gatewayStatus.recent_events.length > 0 ? (
+              <div className="max-h-96 overflow-y-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="sticky top-0 bg-[#151923] border-b border-[#232838] text-slate-400 uppercase text-[10px]">
+                    <tr>
+                      <th className="px-3 py-2">Timestamp / ID</th>
+                      <th className="px-3 py-2">Source → Dest</th>
+                      <th className="px-3 py-2">Proto</th>
+                      <th className="px-3 py-2">Classification</th>
+                      <th className="px-3 py-2">Stage</th>
+                      <th className="px-3 py-2 text-right">IF Score</th>
+                      <th className="px-3 py-2">Severity</th>
+                      <th className="px-3 py-2 text-right">E2E ms</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#1f2433]">
+                    {gatewayStatus.recent_events.map((ev) => (
+                      <tr key={ev.event_id} className="hover:bg-[#1a1f2c]">
+                        <td className="px-3 py-2 font-mono text-slate-300">
+                          <div>{ev.timestamp}</div>
+                          <div className="text-[10px] text-slate-500">{ev.event_id}</div>
+                        </td>
+                        <td className="px-3 py-2 font-mono text-slate-200">
+                          {ev.src_ip}:{ev.src_port} → {ev.dst_ip}:{ev.dst_port}
+                        </td>
+                        <td className="px-3 py-2 font-mono text-slate-300">{ev.protocol}</td>
+                        <td className="px-3 py-2">
+                          <span
+                            className={`inline-block rounded border px-2 py-0.5 text-[11px] font-medium ${
+                              BADGE_STYLE[ev.inference?.verdict_class ?? 'Benign'] ?? BADGE_STYLE.Benign
+                            }`}
+                          >
+                            {ev.inference?.alert ?? 'Benign'}
+                          </span>
+                        </td>
+                        <td className="px-3 py-2 text-slate-400">{ev.inference?.stage ?? '—'}</td>
+                        <td className="px-3 py-2 text-right font-mono text-slate-200">
+                          {ev.inference?.if_anomaly_score?.toFixed(4) ?? '—'}
+                        </td>
+                        <td className="px-3 py-2">
+                          <span
+                            className={`inline-block rounded border px-1.5 py-0.5 font-mono text-[10px] ${
+                              SEVERITY_STYLE[ev.severity] ?? SEVERITY_STYLE.LOW
+                            }`}
+                          >
+                            {ev.severity}
+                          </span>
+                        </td>
+                        <td className="px-3 py-2 text-right font-mono text-blue-300">
+                          {ev.e2e_latency_ms.toFixed(3)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <div className="p-6 text-xs text-slate-300 space-y-2">
+                <div className="font-semibold text-white">No live Raspberry Pi gateway events ingested yet.</div>
+                <p className="text-slate-400">
+                  Simulated dataset replay is strictly isolated in Simulation Mode. To stream authenticated live flows
+                  from a Raspberry Pi 4 or local capture test with <code className="font-mono text-blue-300">X-Gateway-Token</code>:
+                </p>
+                <pre className="rounded border border-[#232838] bg-[#0e1118] p-3 font-mono text-[11px] text-emerald-300 overflow-x-auto">
+                  GATEWAY_AUTH_TOKEN=... python3 ml/pi_gateway_live.py --iface eth0 --backend-url {window.location.origin}
+                </pre>
+              </div>
+            )}
+          </div>
+        </div>
+      ) : (
+        <>
+          {/* Control Toolbar + Live Pipeline Trace */}
       <div className="rounded-lg border border-[#232838] bg-[#13161f] overflow-hidden">
         <div className="border-b border-[#232838] bg-[#191d28] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -628,7 +912,7 @@ export const LiveGatewayView: React.FC<Props> = ({
       <div className="rounded-lg border border-[#232838] bg-[#13161f] overflow-hidden">
         <div className="flex items-center justify-between border-b border-[#232838] bg-[#191d28] px-4 py-2.5">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-200">
-            Gateway Window Event Log
+            Held-Out Replay Event Log (Simulation Mode)
           </h3>
           <span className="text-[11px] text-slate-400">
             Click any row to pin Stage 1 &amp; Stage 2 scores
@@ -698,6 +982,8 @@ export const LiveGatewayView: React.FC<Props> = ({
           </table>
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 };

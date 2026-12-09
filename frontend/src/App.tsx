@@ -21,6 +21,7 @@ import { LiveGatewayView } from './components/LiveGatewayView';
 import { LoaoView } from './components/LoaoView';
 import { TimeSplitView } from './components/TimeSplitView';
 import type {
+  DriftResponse,
   EdgeBenchmarkResults,
   FeatureDocsPayload,
   LoaoResults,
@@ -43,7 +44,7 @@ const TABS: { id: TabId; label: string; icon: React.FC<{ className?: string }> }
   { id: 'ai-analyst', label: 'AI Analyst', icon: Bot },
   { id: 'how-it-works', label: 'How It Works', icon: BookOpen },
   { id: 'time-split', label: 'Time-Split', icon: BarChart2 },
-  { id: 'loao', label: 'Zero-Day LOAO', icon: Sparkles },
+  { id: 'loao', label: 'Unseen Attack (LOAO)', icon: Sparkles },
   { id: 'benchmark', label: 'Pi 4 Benchmark', icon: Cpu },
   { id: 'sandbox', label: 'Sandbox', icon: FlaskConical },
   { id: 'video', label: 'AI Video', icon: Film },
@@ -56,6 +57,8 @@ export function App() {
   const [loao, setLoao] = useState<LoaoResults | null>(null);
   const [benchmark, setBenchmark] = useState<EdgeBenchmarkResults | null>(null);
   const [featureDocs, setFeatureDocs] = useState<FeatureDocsPayload | null>(null);
+  const [drift, setDrift] = useState<DriftResponse | null>(null);
+  const [gatewayConnected, setGatewayConnected] = useState<boolean>(false);
   const [latestWindow, setLatestWindow] = useState<ReplayEvent | null>(null);
   const [inferenceEngine, setInferenceEngine] = useState<string>('C++17 (-O3)');
   const [apiStatus, setApiStatus] = useState<'loading' | 'online' | 'error'>('loading');
@@ -65,18 +68,21 @@ export function App() {
     let cancelled = false;
     (async () => {
       try {
-        const [ts, lo, bm, fd, hl] = await Promise.all([
+        const [ts, lo, bm, fd, hl, dr] = await Promise.all([
           api.timeSplit(),
           api.loao(),
           api.benchmark(),
           api.features(),
           api.health(),
+          api.drift().catch(() => null),
         ]);
         if (cancelled) return;
         setTimeSplit(ts);
         setLoao(lo);
         setBenchmark(bm);
         setFeatureDocs(fd);
+        setDrift(dr);
+        setGatewayConnected(Boolean(hl?.gateway_connected));
         if (hl?.inference_engine) setInferenceEngine(hl.inference_engine);
         setApiStatus('online');
       } catch (e: any) {
@@ -152,6 +158,22 @@ export function App() {
 
               <span
                 className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px] ${
+                  gatewayConnected
+                    ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                    : 'border-amber-500/30 bg-amber-500/10 text-amber-200'
+                }`}
+                title="Physical Raspberry Pi 4 gateway WebSocket/ingest heartbeat state"
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    gatewayConnected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
+                  }`}
+                />
+                {gatewayConnected ? 'Pi 4: Connected' : 'Pi 4: Offline (Replay)'}
+              </span>
+
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px] ${
                   apiStatus === 'online'
                     ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
                     : apiStatus === 'error'
@@ -224,10 +246,10 @@ export function App() {
             <ExplainerVideoSection />
           </>
         )}
-        {activeTab === 'time-split' && <TimeSplitView data={timeSplit} />}
+        {activeTab === 'time-split' && <TimeSplitView data={timeSplit} drift={drift} />}
         {activeTab === 'loao' && <LoaoView data={loao} />}
         {activeTab === 'benchmark' && (
-          <BenchmarkAndFeaturesView benchmark={benchmark} featureDocs={featureDocs} />
+          <BenchmarkAndFeaturesView benchmark={benchmark} featureDocs={featureDocs} timeSplit={timeSplit} />
         )}
         {activeTab === 'sandbox' && <InteractiveTesterView targetFpr={targetFpr} />}
         {activeTab === 'video' && (
@@ -238,8 +260,22 @@ export function App() {
         )}
       </main>
 
-      <footer className="border-t border-[#232838] bg-[#10131b] py-3 text-center font-mono text-[11px] text-slate-500">
-        rpi4-ids-gw · Local Two-Stage Cascade (Random Forest + Isolation Forest) · Gemini AI Analyst · Privacy-Preserving
+      <footer className="border-t border-[#232838] bg-[#10131b] py-3.5 px-4 text-center font-mono text-[11px] text-slate-400">
+        <div>
+          <strong className="text-slate-200">rpi4-ids-gw</strong> · Privacy-preserving Raspberry Pi 4 Two-Stage Cascade Edge IDS (Random Forest + Isolation Forest on CSE-CIC-IDS2018 Subset)
+        </div>
+        <div className="mt-1 text-slate-500">
+          Author: <span className="text-slate-300">priyanrajj-hub</span> ·{' '}
+          <a
+            href="https://github.com/priyanrajj-hub/ML-PROJECT-"
+            target="_blank"
+            rel="noreferrer"
+            className="text-blue-400 hover:underline"
+          >
+            github.com/priyanrajj-hub/ML-PROJECT-
+          </a>{' '}
+          · Strictly separates simulated replay from live Pi 4 telemetry
+        </div>
       </footer>
     </div>
   );

@@ -144,4 +144,34 @@ export GEMINI_API_KEY="your-gemini-api-key"
 cd frontend && npm install && npm run build && cd ..
 ml/.venv/bin/uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
-Open `http://127.0.0.1:8000` in your browser!
+### 4. Reproducible Evaluation, Drift Analysis & Tests
+```bash
+# Re-run full ML experiments + export tree bundles + drift baseline
+ml/.venv/bin/python ml/experiments.py
+ml/.venv/bin/python ml/export_vercel_trees.py
+
+# Run full automated pytest suite (capture, flow parity, native parity, security, WebSockets)
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 ml/.venv/bin/pytest -v tests/
+```
+
+---
+
+## Known Limitations & Honest Engineering Disclosures
+
+1. **Simulated Replay vs. Live Hardware Capture**: The deployed public web application (`rpi4-edge-ids.vercel.app`) serves pre-recorded CSE-CIC-IDS2018 test flows in **SIMULATION MODE** unless a physical Raspberry Pi 4 executes `ml/pi_gateway_live.py` with `GATEWAY_AUTH_TOKEN` to populate **LIVE RASPBERRY PI MODE**. These two modes are strictly isolated in both backend API responses (`source_mode`) and dashboard views.
+2. **Physical Pi 4 60-Minute Thermal Soak**: Current `edge_benchmark.json` host metrics were measured on an x86_64 Linux environment where `vcgencmd` is unavailable (`temp_c: null`). Physical Cortex-A72 sustained thermal metrics require running `ml/benchmark_pi.py --duration 3600` directly on Raspberry Pi 4 hardware.
+3. **Training vs. Live Semantic Gap (Domain Shift)**: CSE-CIC-IDS2018 training records come from CICFlowMeter flows (up to 120s flow timeouts), whereas `ml/flow_tracker.py` caps active gateway windows at `5.0s` for bounded detection latency. `GET /api/metrics/drift` continuously surfaces Population Stability Index (PSI) drift between Train and target/live distributions.
+4. **Stealthy / Slow-Rate / Brute-Force Limits**: As shown in LOAO results, holding out `BruteForce` yields low Stage-2 Isolation Forest recall (`0.0%`–`0.2%`) because encrypted low-rate SSH/FTP authentication bursts closely mimic benign connection geometry without deep packet inspection.
+5. **No Payload Inspection**: By design, TLS 1.3 payloads are never inspected, trading signature visibility on application-layer exploits for strict gateway privacy and low RAM footprint.
+
+---
+
+## Documentation Index
+
+- [Architecture & Data Flow](docs/architecture.md)
+- [ML Methodology & Anti-Leakage](docs/ml_methodology.md)
+- [Feature Extraction & Flow Tracking](docs/feature_extraction.md)
+- [Security Controls & Guardrails](docs/security.md)
+- [Deployment & Raspberry Pi Setup](docs/deployment.md)
+- [Benchmarking & Hardware Validation](docs/benchmarking.md)
+- [Testing & Verification](docs/testing.md)

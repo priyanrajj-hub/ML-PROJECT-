@@ -38,30 +38,44 @@
     "BruteForce"
   ],
   "accuracy": 0.8804,
+  "balanced_accuracy": 0.8776,
+  "balanced_accuracy_ci95": [
+    0.8745,
+    0.8795
+  ],
+  "mcc": 0.8155,
   "macro_f1": 0.895,
+  "macro_f1_ci95": [
+    0.8924,
+    0.8966
+  ],
   "weighted_f1": 0.8725,
   "per_class": {
     "Benign": {
       "precision": 0.8227,
       "recall": 0.9905,
+      "fnr": 0.0095,
       "f1": 0.8988,
       "support": 23956
     },
     "DoS": {
       "precision": 0.9876,
       "recall": 0.5909,
+      "fnr": 0.4091,
       "f1": 0.7394,
       "support": 11328
     },
     "DDoS": {
       "precision": 0.9823,
       "recall": 0.9288,
+      "fnr": 0.0712,
       "f1": 0.9548,
       "support": 7348
     },
     "BruteForce": {
       "precision": 0.9745,
       "recall": 1.0,
+      "fnr": 0.0,
       "f1": 0.9871,
       "support": 2370
     }
@@ -100,6 +114,66 @@
       ]
     ]
   },
+  "supervised_baselines": [
+    {
+      "model": "Random Forest (Stage 1)",
+      "macro_f1": 0.895,
+      "balanced_accuracy": 0.8776,
+      "mcc": 0.8155,
+      "accuracy": 0.8804
+    },
+    {
+      "model": "HistGradientBoosting (GBDT)",
+      "macro_f1": 0.8975,
+      "balanced_accuracy": 0.8805,
+      "mcc": 0.8192,
+      "accuracy": 0.8827
+    }
+  ],
+  "threshold_sensitivity": [
+    {
+      "target_fpr": 0.002,
+      "threshold": 0.65764,
+      "benign_fpr": 0.01206,
+      "attack_recall": 0.7583,
+      "false_alarms_per_hour": 8.69
+    },
+    {
+      "target_fpr": 0.005,
+      "threshold": 0.638479,
+      "benign_fpr": 0.01499,
+      "attack_recall": 0.8551,
+      "false_alarms_per_hour": 10.79
+    },
+    {
+      "target_fpr": 0.01,
+      "threshold": 0.618971,
+      "benign_fpr": 0.01874,
+      "attack_recall": 0.8672,
+      "false_alarms_per_hour": 13.49
+    },
+    {
+      "target_fpr": 0.02,
+      "threshold": 0.594947,
+      "benign_fpr": 0.02434,
+      "attack_recall": 0.8674,
+      "false_alarms_per_hour": 17.52
+    },
+    {
+      "target_fpr": 0.03,
+      "threshold": 0.570883,
+      "benign_fpr": 0.03477,
+      "attack_recall": 0.8741,
+      "false_alarms_per_hour": 25.04
+    },
+    {
+      "target_fpr": 0.05,
+      "threshold": 0.543126,
+      "benign_fpr": 0.05176,
+      "attack_recall": 0.8857,
+      "false_alarms_per_hour": 37.27
+    }
+  ],
   "cascade_summary": {
     "attack_recall": 0.8672,
     "benign_fpr": 0.01874,
@@ -2835,5 +2909,14 @@
       "RST Flag Cnt",
       "ACK Flag Cnt"
     ]
+  },
+  "model_footprint": {
+    "joblib_size_mb": 19.49,
+    "rf_estimators": 120,
+    "rf_max_depth": 20,
+    "rf_total_nodes": 70166,
+    "if_estimators": 150,
+    "if_max_samples": 4096,
+    "if_total_nodes": 143004
   }
 }
